@@ -8,14 +8,14 @@ import { insights, insightCategories } from '@/data/insights';
 export const metadata: Metadata = {
   title: 'Engineering Insights & Technical Architecture',
   description:
-    'Deep dives into software architecture, AI automation pipelines, sub-second e-commerce, and high-concurrency systems written by BRAYON senior engineers.',
+    'Deep dives into software architecture, AI automation workflows, e-commerce engineering, and reliable web systems written by BRAYON engineers.',
   alternates: {
     canonical: '/insights',
   },
   openGraph: {
     title: 'Engineering Insights & Technical Architecture',
     description:
-      'Deep dives into software architecture, AI automation pipelines, sub-second e-commerce, and high-concurrency systems written by BRAYON senior engineers.',
+      'Deep dives into software architecture, AI automation workflows, e-commerce engineering, and reliable web systems written by BRAYON engineers.',
     url: 'https://brayontech.com/insights',
     siteName: 'BRAYON Technologies',
     type: 'website',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Engineering Insights & Technical Architecture',
     description:
-      'Deep dives into software architecture, AI automation pipelines, sub-second e-commerce, and high-concurrency systems.',
+      'Deep dives into software architecture, AI automation workflows, e-commerce engineering, and reliable web systems.',
   },
 };
 

@@ -8,20 +8,16 @@ import { Menu, ArrowRight } from "lucide-react";
 import Container from "../common/Container";
 import Button from "../common/Button";
 import MobileMenu from "./MobileMenu";
-import AnnouncementBar from "./AnnouncementBar";
-import { WhatsAppIcon } from "../icons/WhatsAppIcon";
 
 interface NavItem {
   label: string;
   href: string;
-  badge?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Services", href: "/services" },
-  { label: "Solutions", href: "/#solutions" },
-  { label: "Work", href: "/#projects" },
-  { label: "Process", href: "/#process" },
+  { label: "Industries", href: "/industries" },
+  { label: "Projects", href: "/case-studies" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -32,9 +28,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -42,21 +36,18 @@ export function Navbar() {
 
   return (
     <>
-      <div className="fixed top-0 left-0 right-0 z-40">
-        <AnnouncementBar />
-        <header
-          className={`transition-all duration-200 ${
-            isScrolled
-              ? "bg-[#070a12]/90 backdrop-blur-md border-b border-white/[0.08] py-3.5 shadow-lg shadow-black/20"
-              : "bg-[#070a12]/40 backdrop-blur-sm border-b border-transparent py-4 sm:py-5"
-          }`}
-        >
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
+          isScrolled
+            ? "bg-[#070a12]/95 backdrop-blur-md border-b border-white/[0.08] py-3.5 shadow-lg shadow-black/25"
+            : "bg-[#070a12]/60 backdrop-blur-sm border-b border-transparent py-4"
+        }`}
+      >
         <Container>
           <div className="flex items-center justify-between gap-4">
-            {/* Brand Logo */}
             <Link
               href="/"
-              className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+              className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg shrink-0"
               aria-label="BRAYON Technologies Home"
             >
               <div className="relative h-8 sm:h-9 w-36 sm:w-44">
@@ -70,48 +61,32 @@ export function Navbar() {
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
             <nav
-              className="hidden lg:flex items-center gap-1.5 text-[13px] font-medium text-slate-300"
+              className="hidden lg:flex items-center gap-1.5 text-[14px] font-medium text-slate-300"
               aria-label="Main Navigation"
             >
               {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  item.href === pathname ||
+                  (item.href !== "/" && pathname?.startsWith(item.href));
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative px-3 py-1.5 rounded-lg transition-all duration-150 flex items-center gap-1.5 ${
+                    className={`relative px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap ${
                       isActive
-                        ? "text-white bg-white/[0.06] font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:rounded-full after:bg-blue-500"
+                        ? "text-white bg-white/[0.06]"
                         : "hover:text-white hover:bg-white/[0.04]"
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
-                    <span>{item.label}</span>
-                    {item.badge && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                        {item.badge}
-                      </span>
-                    )}
+                    {item.label}
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Phone/WhatsApp & CTA & Mobile Toggle */}
-            <div className="flex items-center gap-3 sm:gap-4">
-              <a
-                href="https://wa.me/917385121432?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20 transition-all text-xs font-mono font-medium group"
-                title="Chat on WhatsApp"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0 group-hover:scale-110 transition-transform" />
-                <span>+91 73851 21432</span>
-              </a>
-
+            <div className="flex items-center gap-3 shrink-0">
               <div className="hidden sm:block">
                 <Button
                   variant="primary"
@@ -123,11 +98,10 @@ export function Navbar() {
                 </Button>
               </div>
 
-              {/* Mobile menu button - only visible below lg breakpoint */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08] transition-colors"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-navigation"
@@ -138,9 +112,7 @@ export function Navbar() {
           </div>
         </Container>
       </header>
-    </div>
 
-      {/* Mobile Drawer */}
       <MobileMenu
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | BRAYON Technologies",
   },
   description:
-    "Looking for a serious technology partner? BRAYON Technologies builds high-performance custom web applications, Next.js SaaS platforms, enterprise ERPs, and cloud automation. Delivered in agile sprints with 100% code ownership. Request a free 15-minute architecture audit.",
+    "BRAYON Technologies builds reliable custom websites, e-commerce platforms, CRM/ERP systems, and mobile apps tailored around how your business operates.",
   applicationName: "BRAYON Technologies",
   authors: [{ name: "Bajrangi Yadav", url: "https://brayontech.com" }],
   generator: "Next.js",
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BRAYON Technologies | Enterprise Software & Cloud Engineering",
     description:
-      "We build high-performance web platforms, SaaS MVPs, and business automation that accelerate revenue. Sub-second load times & 100% IP ownership.",
+      "We build practical websites, e-commerce platforms, CRM/ERP software, and mobile apps tailored to your business.",
     images: ["/brayon-logo-showcase.png"],
   },
   robots: {
@@ -214,7 +214,7 @@ export default function RootLayout({
             "@type": "Service",
             name: "High-Converting Headless E-Commerce",
             description:
-              "Sub-second decoupled storefronts with instant catalog search and multi-gateway checkout optimization.",
+              "Fast decoupled storefronts with responsive catalog search and multi-gateway checkout.",
           },
         },
         {

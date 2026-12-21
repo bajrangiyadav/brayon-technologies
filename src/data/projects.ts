@@ -62,21 +62,16 @@ export const projects: CaseStudy[] = [
       description:
         "BRAYON Technologies architected an instant online roll number query system, responsive course directory, and digital admission enquiry pipeline.",
       architecturalHighlights: [
-        "Sub-second certificate and student mark verification lookups.",
+        "Fast certificate and student mark verification lookups.",
         "Responsive, mobile-first design optimized for all screen sizes.",
         "Tamper-proof student record indexing and administrative controls.",
       ],
     },
     results: [
       {
-        metric: "100%",
+        metric: "Online",
         label: "Digital Verification",
-        description: "Zero physical certificate fraud with instant digital lookup.",
-      },
-      {
-        metric: "Sub-1s",
-        label: "Lookup Speed",
-        description: "Instantaneous certificate verification queries.",
+        description: "Roll-number based certificate verification available online.",
       },
       {
         metric: "Active",
@@ -118,21 +113,16 @@ export const projects: CaseStudy[] = [
       description:
         "We engineered dedicated center and admin login portals, an optimized result publishing lookup engine, and structured curriculum dissemination.",
       architecturalHighlights: [
-        "Indexed student result search engine handling high concurrency with zero downtime.",
+        "Indexed student result search engine designed for result-day traffic.",
         "Role-based access separating central administration from center supervisors.",
         "Bilingual Hindi/English digital institutional presence.",
       ],
     },
     results: [
       {
-        metric: "100+",
+        metric: "Multi-State",
         label: "Examination Centers",
         description: "Coordinated centers across Maharashtra and other states.",
-      },
-      {
-        metric: "0s",
-        label: "Downtime at Peak",
-        description: "High-concurrency result lookups without service interruptions.",
       },
       {
         metric: "Active",

@@ -55,8 +55,8 @@ export default function PrivacyPage() {
                   <h2 className="text-base font-semibold text-white">4. Contact</h2>
                   <p>
                     For inquiries regarding data protection and confidentiality practices, contact our team at{" "}
-                    <a href="mailto:contact@brayontech.com" className="text-blue-400 hover:underline">
-                      contact@brayontech.com
+                    <a href="mailto:hello@brayontech.com" className="text-blue-400 hover:underline">
+                      hello@brayontech.com
                     </a>.
                   </p>
                 </section>

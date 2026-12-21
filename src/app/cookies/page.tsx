@@ -55,8 +55,8 @@ export default function CookiePage() {
                   <h2 className="text-base font-semibold text-white">4. Questions</h2>
                   <p>
                     Direct questions to{" "}
-                    <a href="mailto:contact@brayontech.com" className="text-blue-400 hover:underline">
-                      contact@brayontech.com
+                    <a href="mailto:hello@brayontech.com" className="text-blue-400 hover:underline">
+                      hello@brayontech.com
                     </a>.
                   </p>
                 </section>

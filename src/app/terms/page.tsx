@@ -55,8 +55,8 @@ export default function TermsPage() {
                   <h2 className="text-base font-semibold text-white">4. Inquiries</h2>
                   <p>
                     For contractual inquiries, contact{" "}
-                    <a href="mailto:contact@brayontech.com" className="text-blue-400 hover:underline">
-                      contact@brayontech.com
+                    <a href="mailto:hello@brayontech.com" className="text-blue-400 hover:underline">
+                      hello@brayontech.com
                     </a>.
                   </p>
                 </section>
