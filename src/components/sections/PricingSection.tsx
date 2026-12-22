@@ -16,7 +16,7 @@ const PRICING_TIERS = [
     includes: [
       "Responsive mobile-first design",
       "Inquiry form & WhatsApp button",
-      "Basic SEO & sitemap setup",
+      "SEO & sitemap setup",
     ],
     interest: "Web & Website Development",
   },
