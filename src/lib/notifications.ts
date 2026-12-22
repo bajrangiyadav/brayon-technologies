@@ -83,7 +83,7 @@ export function buildAdminFollowUpWhatsAppUrl(lead: LeadRecord): string {
 export async function sendLeadEmailNotification(lead: LeadRecord): Promise<boolean> {
   const smtpUser = process.env.GMAIL_USER || process.env.SMTP_USER;
   const smtpPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS;
-  const recipient = process.env.NOTIFICATION_EMAIL || smtpUser;
+  const recipient = process.env.NOTIFICATION_EMAIL || smtpUser || "bajrangiyadav330@gmail.com";
 
   if (!smtpUser || !smtpPass || !recipient) {
     return false;

@@ -245,7 +245,7 @@ export function FeaturedProjectsSection() {
         <FadeUp delay={0.25}>
           <div className="mt-12 sm:mt-16 text-center">
             <Link
-              href="/portfolio"
+              href="/case-studies"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.1] text-white font-medium text-xs font-mono transition-all group w-full sm:w-auto"
             >
               <span>Explore All Verified Production Case Studies</span>

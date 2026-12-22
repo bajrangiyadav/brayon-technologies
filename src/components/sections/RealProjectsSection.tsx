@@ -22,10 +22,10 @@ export function RealProjectsSection() {
             className="mb-0"
           />
           <Link
-            href="/portfolio"
+            href="/case-studies"
             className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors shrink-0"
           >
-            <span>View Full Portfolio</span>
+            <span>View All Projects</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

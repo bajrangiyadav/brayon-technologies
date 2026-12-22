@@ -11,8 +11,11 @@ import HeroSection from "@/components/sections/HeroSection";
 import ServicesOverviewSection from "@/components/sections/ServicesOverviewSection";
 import RealProjectsSection from "@/components/sections/RealProjectsSection";
 import IndustrySolutionFinder from "@/components/sections/IndustrySolutionFinder";
+import PricingSection from "@/components/sections/PricingSection";
 import WhyWorkWithUsSection from "@/components/sections/WhyWorkWithUsSection";
 import ProcessSection from "@/components/sections/ProcessSection";
+import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import FAQSection from "@/components/sections/FAQSection";
 import TrustFounderSection from "@/components/sections/TrustFounderSection";
 import CTASection from "@/components/sections/CTASection";
 import FloatingWhatsAppButton from "@/components/common/FloatingWhatsAppButton";
@@ -116,58 +119,25 @@ export default function HomePage() {
             <IndustrySolutionFinder />
           </div>
 
-          {/* 6. Why Choose BRAYON */}
+          {/* 6. Starting Pricing */}
+          <PricingSection />
+
+          {/* 7. Why Choose BRAYON */}
           <WhyWorkWithUsSection />
 
-          {/* 7. Simple 4-Step Process */}
+          {/* 8. Simple 4-Step Process */}
           <div id="process">
             <ProcessSection />
           </div>
 
-          {/* 7b. Quick Links: Full Process & Engagement Models */}
-          <Section spacing="md" borderBottom className="bg-[#060913]">
-            <Container>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <Link
-                  href="/process"
-                  className="group p-6 rounded-2xl bg-[#0d1322] border border-white/[0.08] hover:border-blue-500/40 transition-colors flex items-center justify-between gap-4"
-                >
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-blue-400">
-                      Delivery Methodology
-                    </div>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-blue-300">
-                      Explore Our 6-Stage Development Process
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-400">
-                      Deliverables, staging demos, QA hardening, and repository handover.
-                    </p>
-                  </div>
-                  <ArrowRight className="w-5 h-5 text-slate-500 group-hover:text-blue-400 shrink-0" />
-                </Link>
-                <Link
-                  href="/engagement-models"
-                  className="group p-6 rounded-2xl bg-[#0d1322] border border-white/[0.08] hover:border-blue-500/40 transition-colors flex items-center justify-between gap-4"
-                >
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-blue-400">
-                      Collaboration Options
-                    </div>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-blue-300">
-                      Compare Engagement Models
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-400">
-                      Fixed-scope builds, phased delivery, support retainers, and discovery sprints.
-                    </p>
-                  </div>
-                  <ArrowRight className="w-5 h-5 text-slate-500 group-hover:text-blue-400 shrink-0" />
-                </Link>
-              </div>
-            </Container>
-          </Section>
+          {/* 9. Verified Testimonials (auto-hidden when empty) */}
+          <TestimonialsSection />
 
-          {/* 8. Client Testimonials & Short Founder Intro */}
+          {/* 10. Short Founder Intro */}
           <TrustFounderSection />
+
+          {/* 11. Frequently Asked Questions */}
+          <FAQSection />
 
           {/* 9. Clear Final CTA */}
           <CTASection />

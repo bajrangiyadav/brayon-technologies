@@ -168,7 +168,7 @@ export function CaseStudyDetailClient({
             <div className="p-6 sm:p-8 rounded-2xl bg-[#090e1b] border border-white/[0.08] space-y-5">
               <div className="flex items-center gap-2 text-xs font-mono text-amber-400 uppercase tracking-wider">
                 <AlertCircle className="w-4 h-4" />
-                <span>The Problem</span>
+                <span>01 · Problem</span>
               </div>
               <p className="text-sm text-slate-300 leading-relaxed">
                 {caseStudy.challenge.description}
@@ -186,7 +186,7 @@ export function CaseStudyDetailClient({
             <div className="p-6 sm:p-8 rounded-2xl bg-[#090e1b] border border-blue-500/20 space-y-5">
               <div className="flex items-center gap-2 text-xs font-mono text-blue-400 uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>What We Built</span>
+                <span>02 · Solution</span>
               </div>
               <p className="text-sm text-slate-300 leading-relaxed">
                 {caseStudy.solution.description}
@@ -209,8 +209,8 @@ export function CaseStudyDetailClient({
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 space-y-5">
-              <Eyebrow>OUTCOMES</Eyebrow>
-              <h2 className="text-2xl font-semibold text-white">Results Delivered</h2>
+              <Eyebrow>03 · RESULT</Eyebrow>
+              <h2 className="text-2xl font-semibold text-white">Verified Outcome</h2>
               <ul className="space-y-3">
                 {(caseStudy.results ?? []).map((result) => (
                   <li

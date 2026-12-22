@@ -8,7 +8,7 @@ import Eyebrow from "../common/Eyebrow";
 import HeroVisual from "./HeroVisual";
 import FadeUp from "../animations/FadeUp";
 import FadeIn from "../animations/FadeIn";
-import ScheduleCallModal from "../common/ScheduleCallModal";
+import ShortInquiryModal from "../common/ShortInquiryModal";
 
 export function HeroSection() {
   const [isConsultOpen, setIsConsultOpen] = useState(false);
@@ -86,7 +86,7 @@ export function HeroSection() {
         </Container>
       </section>
 
-      <ScheduleCallModal
+      <ShortInquiryModal
         isOpen={isConsultOpen}
         onClose={() => setIsConsultOpen(false)}
       />
