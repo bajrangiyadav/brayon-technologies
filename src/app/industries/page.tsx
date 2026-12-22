@@ -13,20 +13,22 @@ import Card from "@/components/common/Card";
 import FadeUp from "@/components/animations/FadeUp";
 import { industries } from "@/data/industries";
 import { caseStudies } from "@/data/caseStudies";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 import { CheckCircle2, ArrowRight, Clock, Wallet } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Industries Served & Custom Business Solutions",
   description:
-    "Explore dedicated software solutions for Retail, Manufacturing, Education, Logistics, Healthcare, and Startups — built around how your business actually operates.",
+    "Dedicated software solutions for Manufacturing, Logistics, Retail & E-commerce, Healthcare, Education, Finance, Real Estate, Startups & SaaS, and Professional Services.",
   alternates: {
-    canonical: "/industries",
+    canonical: `${SITE_URL}/industries`,
   },
   openGraph: {
     title: "Industries Served | BRAYON Technologies",
     description:
-      "Dedicated industry landing pages with solutions, timelines, starting investments, and real project results.",
-    url: "https://brayontech.com/industries",
+      "9 dedicated industry solution pages covering business challenges, recommended systems, real use cases, and relevant services.",
+    url: `${SITE_URL}/industries`,
+    siteName: COMPANY_INFO.name,
   },
 };
 
@@ -69,8 +71,8 @@ export default function IndustriesPage() {
           <Container>
             <SectionHeading
               eyebrow="DEDICATED SOLUTION PAGES"
-              title="Core Industries We Serve"
-              description="Click any industry to view common business bottlenecks, implemented software modules, timelines, starting investment, and related case studies."
+              title="9 Core Industries We Serve"
+              description="Select any industry to view business challenges, recommended software solutions, practical use cases, relevant services, and related projects."
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

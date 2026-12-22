@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { Phone, Mail } from "lucide-react";
 import Container from "../common/Container";
+import BrayonLogo from "../common/BrayonLogo";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,26 +12,33 @@ export function Footer() {
   const footerLinks = {
     company: [
       { label: "About Us", href: "/about" },
-      { label: "Projects", href: "/case-studies" },
-      { label: "Our Process", href: "/#process" },
-      { label: "Insights", href: "/insights" },
+      { label: "Portfolio & Case Studies", href: "/case-studies" },
+      { label: "Development Process", href: "/process" },
+      { label: "Engagement Models", href: "/engagement-models" },
+      { label: "Technologies", href: "/technology" },
+      { label: "Blog / Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
     services: [
-      { label: "Web Applications", href: "/services#web-applications" },
-      { label: "E-Commerce", href: "/services#ecommerce" },
-      { label: "CRM, ERP & Business Software", href: "/services#enterprise" },
-      { label: "Mobile Apps", href: "/services#mobile-apps" },
-      { label: "AI & Automation", href: "/services#ai-automation" },
-      { label: "Upgrades & Integrations", href: "/services#integrations" },
+      { label: "Web & Website Development", href: "/services/web-development" },
+      { label: "E-commerce Development", href: "/services/ecommerce-development" },
+      { label: "CRM & ERP Development", href: "/services/crm-development" },
+      { label: "Custom Software", href: "/services/custom-software-development" },
+      { label: "Mobile App Development", href: "/services/mobile-app-development" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
+      { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+      { label: "API, QA, UI/UX & All (A–L) →", href: "/services" },
     ],
     industries: [
-      { label: "Retail & E-Commerce", href: "/industries/retail" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
-      { label: "Education", href: "/industries/education" },
-      { label: "Logistics", href: "/industries/logistics" },
+      { label: "Logistics & Transportation", href: "/industries/logistics" },
+      { label: "Retail & E-commerce", href: "/industries/retail" },
       { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Startups", href: "/industries/startups" },
+      { label: "Education", href: "/industries/education" },
+      { label: "Finance", href: "/industries/finance" },
+      { label: "Real Estate", href: "/industries/real-estate" },
+      { label: "Startups & SaaS", href: "/industries/startups" },
+      { label: "Professional Services", href: "/industries/professional-services" },
     ],
   };
 
@@ -38,19 +47,20 @@ export function Footer() {
       <Container className="py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-block relative h-8 w-44">
-              <Image
-                src="/brayon-logo-vector-dark.svg"
-                alt="BRAYON Technologies"
-                fill
-                className="object-contain object-left"
-              />
+          <div className="lg:col-span-3 space-y-4">
+            <Link
+              href="/"
+              className="inline-flex items-center transition-opacity hover:opacity-90"
+              aria-label="BRAYON Technologies Home"
+            >
+              <BrayonLogo size="md" />
             </Link>
             <p className="text-sm text-slate-400 max-w-xs leading-relaxed">
-              Custom software, websites, e-commerce platforms, and mobile apps tailored around how your business works.
+              Full-stack IT services agency building dependable web platforms, e-commerce systems, CRM/ERP software, mobile apps, and automation.
             </p>
-            <p className="text-xs text-slate-500">Mumbai, Maharashtra, India</p>
+            <p className="text-xs text-slate-500">
+              {COMPANY_INFO.contact.address.locality}, {COMPANY_INFO.contact.address.region}, {COMPANY_INFO.contact.address.countryName}
+            </p>
           </div>
 
           {/* Company */}
@@ -58,7 +68,7 @@ export function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Company
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="hover:text-white transition-colors">
@@ -70,14 +80,19 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
-              Services
+              IT Services
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
+                  <Link
+                    href={link.href}
+                    className={`hover:text-white transition-colors ${
+                      link.href === "/services" ? "text-blue-400 font-medium" : ""
+                    }`}
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -90,7 +105,7 @@ export function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Industries
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-sm">
               {footerLinks.industries.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="hover:text-white transition-colors">
@@ -106,35 +121,45 @@ export function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Contact
             </h4>
-            <div className="space-y-2.5 text-sm">
+            <div className="space-y-3 text-sm">
               <a
-                href="mailto:hello@brayontech.com"
-                className="block hover:text-white transition-colors break-all"
+                href={`mailto:${COMPANY_INFO.contact.email}`}
+                className="flex items-center gap-2 hover:text-white transition-colors break-all"
               >
-                hello@brayontech.com
+                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>{COMPANY_INFO.contact.email}</span>
               </a>
               <a
-                href="https://wa.me/917385121432?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project."
+                href={`tel:${COMPANY_INFO.contact.phone}`}
+                className="flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <Phone className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>{COMPANY_INFO.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
-                <span>WhatsApp</span>
+                <span>WhatsApp Direct</span>
               </a>
-              <a
-                href="tel:+917385121432"
-                className="block hover:text-white transition-colors"
-              >
-                +91 73851 21432
-              </a>
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors w-full"
+                >
+                  Request a Quote
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="pt-8 mt-12 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>© {currentYear} BRAYON Technologies. All rights reserved.</div>
-          <div className="flex items-center gap-6">
+          <div>© {currentYear} {COMPANY_INFO.name}. All rights reserved.</div>
+          <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy" className="hover:text-slate-300 transition-colors">
               Privacy Policy
             </Link>

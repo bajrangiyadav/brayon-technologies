@@ -385,7 +385,7 @@ Never accept anonymous portfolio screenshots or fabricated client reviews. Alway
 
 For example, examine how our Laravel architecture solved real-world challenges:
 * In our [Jay Balaji Computer Education (JBCE) Case Study](/case-studies/jbce), we built a tamper-proof certificate verification portal handling instant lookups across thousands of academic credentials.
-* In our [Mumbai Hindi Vidyapeeth (MHVP) Case Study](/case-studies/mhvp), our multi-center examination management portal served thousands of concurrent students on result day with **zero server downtime**.
+* In our [Mumbai Hindi Vidyapeeth (MHVP) Case Study](/case-studies/mhvp), our multi-center examination management portal supports concurrent student result lookups online across multi-state centers.
 
 ---
 
@@ -727,9 +727,9 @@ When building cross-platform [Mobile Applications](/mobile-app-development) in R
 
 For academic institutions, certification bodies, and government-affiliated boards, public API endpoints must withstand massive traffic spikes during result publication days.
 
-In our production deployment for [Mumbai Hindi Vidyapeeth (MHVP)](/case-studies/mhvp), Laravel's cached API endpoints delivered student results with **zero server downtime**, despite tens of thousands of concurrent queries hitting the examination database.
+In our production deployment for [Mumbai Hindi Vidyapeeth (MHVP)](/case-studies/mhvp), indexed query endpoints support online student result lookups across multi-state examination centers during result announcements.
 
-Similarly, in our [Jay Balaji Computer Education (JBCE)](/case-studies/jbce) portal, instant roll-number verification APIs reduced document validation time from 2 days of manual paperwork down to 5 seconds.
+Similarly, in our [Jay Balaji Computer Education (JBCE)](/case-studies/jbce) portal, online roll-number verification enables students and employers to check certificate authenticity directly online rather than waiting on manual branch verification.
 
 ---
 

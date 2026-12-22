@@ -50,6 +50,17 @@ export const industries: Industry[] = [
       "B2B Wholesale Portal",
       "Admin Order & Dispatch Panel",
     ],
+    useCases: [
+      "Multi-weight D2C online store with pincode delivery checks and festive gift hampers",
+      "Role-gated B2B wholesale ordering portal with tiered volume pricing and credit tracking",
+      "Unified warehouse stock sync reducing phone and WhatsApp order mix-ups",
+    ],
+    relevantServiceSlugs: [
+      "ecommerce-development",
+      "erp-development",
+      "ui-ux-design",
+      "digital-marketing-seo",
+    ],
     faqs: [
       {
         question: "Can you integrate Razorpay, UPI, and GST invoices automatically?",
@@ -115,6 +126,17 @@ export const industries: Industry[] = [
       "Inventory & Warehouse Tracker",
       "Vendor & Purchase Order Portal",
       "GST Billing & Ledger System",
+    ],
+    useCases: [
+      "Raw material BOM tracking with reorder alerts tied to active production batches",
+      "Dealer and distributor ordering portal with live stock status and GST invoices",
+      "Shop-floor shift output logging feeding an owner dashboard across branches",
+    ],
+    relevantServiceSlugs: [
+      "erp-development",
+      "custom-software-development",
+      "api-development",
+      "it-consulting-maintenance",
     ],
     faqs: [
       {
@@ -182,6 +204,17 @@ export const industries: Industry[] = [
       "Examination & Result System",
       "Admission & Fee Tracking Suite",
     ],
+    useCases: [
+      "Public roll-number certificate verification portal for employers and institutions",
+      "Multi-state examination registration and result publishing portal with role-based center logins",
+      "Centralized course catalog, online admission inquiries, and branch follow-up CRM",
+    ],
+    relevantServiceSlugs: [
+      "custom-software-development",
+      "web-development",
+      "crm-development",
+      "cloud-devops",
+    ],
     faqs: [
       {
         question: "Can employers verify student certificates publicly in real time?",
@@ -202,7 +235,7 @@ export const industries: Industry[] = [
   {
     id: "logistics",
     slug: "logistics",
-    name: "Logistics & Fleet Operations",
+    name: "Logistics & Transportation",
     shortName: "Logistics",
     headline: "Track Dispatches, Vehicles, Bookings & Deliveries in Real Time",
     description:
@@ -247,6 +280,17 @@ export const industries: Industry[] = [
       "Driver Mobile App (iOS & Android)",
       "Customer Booking & Status Portal",
       "Digital Job-Card & Parts Tracker",
+    ],
+    useCases: [
+      "Online car pick-up/drop driver booking form with vehicle tracking and WhatsApp handoff",
+      "PAN-India FTL/PTL freight showcase with quick quote request and fleet capability pages",
+      "Mobile driver companion for trip status updates, handover photos, and proof of delivery",
+    ],
+    relevantServiceSlugs: [
+      "web-application-development",
+      "mobile-app-development",
+      "api-development",
+      "web-development",
     ],
     faqs: [
       {
@@ -314,6 +358,17 @@ export const industries: Industry[] = [
       "Patient CRM & Follow-Up Automation",
       "Billing & Inventory Console",
     ],
+    useCases: [
+      "Mobile-first clinic booking calendar with automated WhatsApp appointment reminders",
+      "Verified patient portal for downloading lab and diagnostic PDF reports securely",
+      "Multi-clinic admin dashboard consolidating appointments, billing, and follow-up queues",
+    ],
+    relevantServiceSlugs: [
+      "web-application-development",
+      "crm-development",
+      "cybersecurity-qa",
+      "ai-automation",
+    ],
     faqs: [
       {
         question: "How do you protect patient data privacy and security?",
@@ -379,6 +434,17 @@ export const industries: Industry[] = [
       "HR / Operations B2B Platform",
       "Founder Analytics & Admin Console",
       "Cross-Platform Mobile App",
+    ],
+    useCases: [
+      "Multi-tenant HR and payroll SaaS platform with role-based portals and PDF payslips",
+      "Focused B2B or marketplace MVP launched with authentication, billing, and admin tools",
+      "Cross-platform mobile app backed by clean REST APIs ready for investor due diligence",
+    ],
+    relevantServiceSlugs: [
+      "web-application-development",
+      "custom-software-development",
+      "mobile-app-development",
+      "ui-ux-design",
     ],
     faqs: [
       {
@@ -476,20 +542,233 @@ export const industries: Industry[] = [
   {
     id: "finance",
     slug: "finance",
-    name: "Finance & FinTech",
+    name: "Finance & Accounting",
+    shortName: "Finance",
+    headline: "Secure Client Portals, GST Billing & Automated Reconciliation Workflows",
     description:
-      "Secure transaction gateways, audit trails, reconciliation workflows, and automated financial reporting.",
+      "Secure transaction portals, double-entry ledger modules, GST-compliant invoicing, payment reconciliation, and automated financial reporting.",
+    businessSummary:
+      "Financial firms, chartered accountants, and lending/billing teams need auditability, role-based access, and zero manual reconciliation errors. BRAYON engineers structured billing engines and secure client portals built around strict validation and immutable logs.",
+    typicalTimeline: "5–10 Weeks",
+    startingBudget: "₹1,00,000+ ($1,200+)",
+    idealFor: [
+      "Accounting, tax & advisory firms",
+      "B2B wholesalers with credit ledgers",
+      "FinTech startups & billing platforms",
+      "Multi-entity finance teams",
+    ],
     capabilities: [
-      "Double-Entry Ledger Architectures",
-      "Payment Gateway Multi-Routing",
-      "Automated Daily Reconciliation",
-      "Role-Based Financial Authorization",
+      "Double-Entry Ledger & Balance Tracking",
+      "GST-Compliant Automated PDF Invoicing",
+      "Payment Gateway Reconciliation & Webhooks",
+      "Encrypted Client Document & Statement Portals",
+      "Role-Based Financial Approvals & Audit Trails",
+      "Automated Overdue Payment Reminders",
+    ],
+    painPoints: [
+      {
+        problem: "Manual GST breakdowns and invoice preparation create filing delays.",
+        solution: "Automated HSN/tax computation and instant PDF invoice generation.",
+        outcome: "Consistent, repeatable invoicing with fewer manual entry errors.",
+      },
+      {
+        problem: "Payment confirmations scattered across bank screenshots and emails.",
+        solution: "Verified payment gateway webhooks updating ledger statuses automatically.",
+        outcome: "Clear real-time view of settled, pending, and overdue balances.",
+      },
+      {
+        problem: "Sensitive tax and client records shared over unorganized chat apps.",
+        solution: "Role-protected client portal with TLS encryption and access audit logs.",
+        outcome: "Centralized record governance and cleaner client communication.",
+      },
+    ],
+    recommendedSystems: [
+      "Automated GST Invoicing Suite",
+      "Client Accounting & Document Portal",
+      "Ledger & Reconciliation Module",
+      "Payment Reminder Automation",
+    ],
+    useCases: [
+      "Self-service client portal for downloading invoices, statements, and tax filings",
+      "B2B order-to-invoice automation syncing Razorpay/bank payments with customer ledgers",
+      "Internal approval workflow for expense claims, vendor payouts, and monthly close checklists",
+    ],
+    relevantServiceSlugs: [
+      "custom-software-development",
+      "erp-development",
+      "cybersecurity-qa",
+      "api-development",
+    ],
+    faqs: [
+      {
+        question: "How do you prevent duplicate payment records or webhook errors?",
+        answer:
+          "We enforce cryptographic webhook signature verification, transactional database writes, and idempotency checks so retried events never double-post invoices or payments.",
+      },
+      {
+        question: "Do you handle certified financial/regulatory compliance audits?",
+        answer:
+          "We build with strict security hygiene and audit logging in-house. If a formal regulatory or accredited VAPT certification is required, we coordinate with vetted specialist audit partners.",
+      },
     ],
     caseStudyIds: [],
     hasDirectExperience: false,
-    featured: false,
-    typicalTimeline: "5–10 Weeks",
-    startingBudget: "₹1,00,000+ ($1,200+)",
+    featured: true,
+    primarySector: true,
+  },
+  {
+    id: "real-estate",
+    slug: "real-estate",
+    name: "Real Estate & Property",
+    shortName: "Real Estate",
+    headline: "Convert Property Inquiries Faster & Manage Listings, Visits & Leases",
+    description:
+      "Property listing websites, interactive search filters, site-visit scheduling, broker/lead CRMs, and tenant lease management portals.",
+    businessSummary:
+      "Real estate teams lose deals when portal inquiries go unfollowed or property listings look outdated on mobile. BRAYON builds fast listing experiences connected directly to a structured lead CRM and WhatsApp follow-up workflow.",
+    typicalTimeline: "3–6 Weeks",
+    startingBudget: "₹45,000+ ($550+)",
+    idealFor: [
+      "Real estate developers & builders",
+      "Property brokers & channel partners",
+      "Commercial leasing & coworking operators",
+      "Property management firms",
+    ],
+    capabilities: [
+      "Mobile-First Property Catalogs & Search Filters",
+      "Map-Based Location & Nearby Amenities Views",
+      "Site-Visit Booking & Automated WhatsApp Reminders",
+      "Broker & Lead Pipeline CRM Integration",
+      "Tenant Onboarding, Lease & Document Portals",
+      "Maintenance Request & Rent Status Tracking",
+    ],
+    painPoints: [
+      {
+        problem: "Ad-driven property leads sit unanswered across phone logs and spreadsheets.",
+        solution: "Instant CRM lead capture with source/UTM tracking and WhatsApp handoff.",
+        outcome: "Faster broker follow-ups and clear visibility into campaign ROI.",
+      },
+      {
+        problem: "Slow, cluttered property pages perform poorly on mobile search.",
+        solution: "Lightweight Next.js property showcase with SEO metadata and instant filters.",
+        outcome: "Better mobile browsing experience and higher inquiry completion.",
+      },
+      {
+        problem: "Lease renewals, rent receipts, and maintenance tickets tracked manually.",
+        solution: "Centralized tenant portal with renewal reminders and ticket statuses.",
+        outcome: "Organized documentation and fewer missed follow-ups.",
+      },
+    ],
+    recommendedSystems: [
+      "Property Listing & Search Portal",
+      "Real Estate Lead CRM",
+      "Site-Visit Scheduling Flow",
+      "Tenant & Lease Management Console",
+    ],
+    useCases: [
+      "Project microsite with floor plans, gallery, location map, and instant site-visit booking",
+      "Broker lead CRM tracking inquiries across website, phone, and WhatsApp with follow-up dates",
+      "Tenant management portal storing agreements, rent status, and maintenance requests",
+    ],
+    relevantServiceSlugs: [
+      "web-development",
+      "crm-development",
+      "digital-marketing-seo",
+      "ui-ux-design",
+    ],
+    faqs: [
+      {
+        question: "Can leads from Google or Meta ads flow directly into our CRM?",
+        answer:
+          "Yes. We build SEO-ready landing pages with UTM capture so every inquiry records its exact source campaign inside your CRM admin panel.",
+      },
+      {
+        question: "Can our team update sold units, pricing, and photos ourselves?",
+        answer:
+          "Yes. An easy admin dashboard lets your team add projects, mark units sold/available, and upload brochures or galleries in seconds.",
+      },
+    ],
+    caseStudyIds: [],
+    hasDirectExperience: false,
+    featured: true,
+    primarySector: true,
+  },
+  {
+    id: "professional-services",
+    slug: "professional-services",
+    name: "Professional Services",
+    shortName: "Prof. Services",
+    headline: "Client Portals, Lead Pipelines & Automated Onboarding for Service Firms",
+    description:
+      "Authoritative firm websites, client intake portals, engagement tracking, proposal workflows, document vaults, and invoice management.",
+    businessSummary:
+      "Consultancies, legal practices, CA firms, agencies, and B2B service providers run on trust and responsiveness. BRAYON builds polished corporate websites, client self-service portals, and streamlined lead-to-invoice CRMs tailored to your practice.",
+    typicalTimeline: "3–6 Weeks",
+    startingBudget: "₹35,000+ ($450+)",
+    idealFor: [
+      "Management & IT consultancies",
+      "Chartered accountants & legal practices",
+      "Architecture, engineering & design studios",
+      "B2B agencies & advisory firms",
+    ],
+    capabilities: [
+      "Authoritative Corporate Websites & Case Study Hubs",
+      "Consultation Booking & Multi-Step Intake Forms",
+      "Client Document Vaults & Deliverable Sharing",
+      "Lead Pipeline, Follow-Up & Proposal CRM",
+      "Automated Billing, GST Invoices & Retainer Tracking",
+      "Role-Based Partner, Manager & Client Views",
+    ],
+    painPoints: [
+      {
+        problem: "Outdated firm website fails to convey senior credibility to enterprise buyers.",
+        solution: "Clean, structured corporate site highlighting expertise, process, and verified work.",
+        outcome: "Stronger first impression and higher-trust consultation inquiries.",
+      },
+      {
+        problem: "Client onboarding documents and approvals buried inside long email chains.",
+        solution: "Dedicated client portal organizing deliverables, approvals, and invoices in one place.",
+        outcome: "Faster onboarding and clearer project status visibility.",
+      },
+      {
+        problem: "Partners lack visibility into active inquiries and pending proposals.",
+        solution: "Simple internal CRM with status filters, notes, follow-up alerts, and CSV export.",
+        outcome: "Predictable pipeline follow-through without heavyweight SaaS bloat.",
+      },
+    ],
+    recommendedSystems: [
+      "Corporate Authority Website",
+      "Lead & Proposal CRM",
+      "Client Onboarding & Document Portal",
+      "Retainer & GST Billing System",
+    ],
+    useCases: [
+      "Consultation booking funnel with preferred date/time slots and instant CRM logging",
+      "Role-protected document exchange portal for CA, legal, or advisory client files",
+      "Internal pipeline tracker managing referrals, proposals sent, and follow-up reminders",
+    ],
+    relevantServiceSlugs: [
+      "web-development",
+      "crm-development",
+      "digital-marketing-seo",
+      "it-consulting-maintenance",
+    ],
+    faqs: [
+      {
+        question: "Can we manage our case studies, articles, and services easily?",
+        answer:
+          "Yes. We structure your content cleanly and can attach an admin panel or structured CMS workflow whenever your team publishes frequent updates.",
+      },
+      {
+        question: "Can clients book calls directly from our website?",
+        answer:
+          "Yes. Just like our own website, visitors can pick a date, time slot, and meeting mode while every request logs automatically in your CRM with email/WhatsApp alerts.",
+      },
+    ],
+    caseStudyIds: [],
+    hasDirectExperience: false,
+    featured: true,
+    primarySector: true,
   },
   {
     id: "legal-technology",
@@ -508,24 +787,6 @@ export const industries: Industry[] = [
     featured: false,
     typicalTimeline: "4–8 Weeks",
     startingBudget: "₹75,000+ ($900+)",
-  },
-  {
-    id: "real-estate",
-    slug: "real-estate",
-    name: "Real Estate & Property",
-    description:
-      "Property listing directories, tenant lease tracking, site-visit scheduling, and lead inquiry management.",
-    capabilities: [
-      "Map-Based Property Search & Filters",
-      "Inquiry Routing & WhatsApp Follow-Ups",
-      "Tenant Documentation Portals",
-      "Scheduled Maintenance Workflow Tracking",
-    ],
-    caseStudyIds: [],
-    hasDirectExperience: false,
-    featured: false,
-    typicalTimeline: "3–6 Weeks",
-    startingBudget: "₹45,000+ ($550+)",
   },
 ];
 

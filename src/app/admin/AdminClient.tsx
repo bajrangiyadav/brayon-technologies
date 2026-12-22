@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import BrayonLogo from "@/components/common/BrayonLogo";
 import {
   Lock,
   LogOut,
@@ -465,14 +465,7 @@ export default function AdminClient() {
       <div className="min-h-screen bg-[#070a12] flex items-center justify-center p-4">
         <div className="max-w-md w-full rounded-3xl bg-[#0d1322] border border-white/10 p-8 shadow-2xl space-y-6">
           <div className="flex flex-col items-center text-center space-y-3">
-            <div className="relative h-9 w-40">
-              <Image
-                src="/brayon-logo-vector-dark.svg"
-                alt="BRAYON Technologies"
-                fill
-                className="object-contain"
-              />
-            </div>
+            <BrayonLogo size="lg" />
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[11px] font-mono uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>CRM &amp; Lead Admin</span>
@@ -548,13 +541,8 @@ export default function AdminClient() {
       <header className="sticky top-0 z-30 bg-[#0a1020]/95 backdrop-blur-md border-b border-white/[0.08]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <Link href="/" className="relative h-7 w-32 shrink-0">
-              <Image
-                src="/brayon-logo-vector-dark.svg"
-                alt="BRAYON Technologies"
-                fill
-                className="object-contain object-left"
-              />
+            <Link href="/" className="inline-flex items-center shrink-0">
+              <BrayonLogo size="sm" />
             </Link>
             <span className="hidden sm:inline-block h-5 w-px bg-white/10" />
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-blue-300 uppercase tracking-wider truncate">

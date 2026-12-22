@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { LeadRecord } from "@/types/lead";
+import { SITE_URL } from "@/utils/siteConfig";
 
 export const BUSINESS_WHATSAPP_NUMBER =
   (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917385121432").replace(/[^\d]/g, "") ||
@@ -98,7 +99,7 @@ export async function sendLeadEmailNotification(lead: LeadRecord): Promise<boole
     });
 
     const whatsappUrl = buildAdminFollowUpWhatsAppUrl(lead);
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://brayontech.com";
+    const siteUrl = SITE_URL;
 
     const isConsultation = Boolean(lead.preferredDate);
     const subjectPrefix = isConsultation ? "[CONSULTATION BOOKED]" : "[NEW LEAD]";

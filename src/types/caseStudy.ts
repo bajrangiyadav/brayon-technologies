@@ -46,6 +46,7 @@ export interface CaseStudy {
   challenge: CaseStudyChallenge;
   solution: CaseStudySolution;
   features: string[];
+  contribution?: string[];
   technologies: string[]; // technology IDs referencing technologies.ts
   architecture: CaseStudyArchitecture;
   heroImage: string;

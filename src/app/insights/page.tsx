@@ -4,20 +4,21 @@ import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/layout/Footer';
 import { InsightsClient } from './InsightsClient';
 import { insights, insightCategories } from '@/data/insights';
+import { SITE_URL, COMPANY_INFO } from '@/utils/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Engineering Insights & Technical Architecture',
   description:
     'Deep dives into software architecture, AI automation workflows, e-commerce engineering, and reliable web systems written by BRAYON engineers.',
   alternates: {
-    canonical: '/insights',
+    canonical: `${SITE_URL}/insights`,
   },
   openGraph: {
     title: 'Engineering Insights & Technical Architecture',
     description:
       'Deep dives into software architecture, AI automation workflows, e-commerce engineering, and reliable web systems written by BRAYON engineers.',
-    url: 'https://brayontech.com/insights',
-    siteName: 'BRAYON Technologies',
+    url: `${SITE_URL}/insights`,
+    siteName: COMPANY_INFO.name,
     type: 'website',
   },
   twitter: {
@@ -36,7 +37,7 @@ export default function InsightsPage() {
     name: 'BRAYON Technologies Engineering Insights',
     description:
       'Technical publications, architectural paradigms, and software engineering deep dives.',
-    url: 'https://brayontech.com/insights',
+    url: `${SITE_URL}/insights`,
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: insights
@@ -44,7 +45,7 @@ export default function InsightsPage() {
         .map((insight, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          url: `https://brayontech.com/insights/${insight.slug}`,
+          url: `${SITE_URL}/insights/${insight.slug}`,
           name: insight.title,
         })),
     },

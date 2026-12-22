@@ -48,7 +48,7 @@ export const industryDetailData: Record<string, IndustryDetail> = {
       {
         title: "High-Throughput Examination Result Engine",
         description:
-          "Relational databases indexed for B-tree query execution, connection pooling, and edge caching ensuring zero downtime during peak publication spikes.",
+          "Relational databases indexed for B-tree query execution, connection pooling, and caching designed to stay reliable during peak publication surges.",
       },
       {
         title: "Multi-Center Branch Administration",
@@ -74,7 +74,7 @@ export const industryDetailData: Record<string, IndustryDetail> = {
       {
         question: "Can the result portal survive heavy viral traffic spikes?",
         answer:
-          "Yes. In our live deployment for Mumbai Hindi Vidyapeeth (mhvp.org), the portal handles concurrent result surges with zero downtime using indexed queries and connection pooling.",
+          "Yes. In our live deployment for Mumbai Hindi Vidyapeeth (mhvp.org), the portal is structured with indexed queries and connection pooling to serve concurrent result lookups reliably.",
       },
     ],
     caseStudySlugs: ["jbce", "mhvp"],
@@ -121,7 +121,7 @@ export const industryDetailData: Record<string, IndustryDetail> = {
       },
     ],
     keyCapabilities: [
-      "Headless E-Commerce Frontends (0.9s PageSpeed)",
+      "Headless E-Commerce Frontends Built for Speed",
       "B2B Wholesale Portals & Buyer Account Approvals",
       "Razorpay, Stripe & Multi-Mode Digital Payment Gateways",
       "Dynamic Weight-Based Variants & Custom Gift Builders",
@@ -181,7 +181,7 @@ export const industryDetailData: Record<string, IndustryDetail> = {
       {
         title: "Automated SMS & WhatsApp Reminders",
         description:
-          "Proactive consultation reminders sent automatically, reducing clinic no-show rates by up to 35%.",
+          "Proactive consultation reminders sent automatically to help reduce missed appointments and front-desk follow-up calls.",
       },
     ],
     keyCapabilities: [

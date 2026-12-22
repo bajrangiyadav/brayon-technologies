@@ -23,9 +23,11 @@ export interface Industry {
   capabilities: string[];
   painPoints?: IndustryPainPoint[];
   recommendedSystems?: string[];
+  useCases?: string[];
+  relevantServiceSlugs?: string[];
   faqs?: IndustryFAQ[];
   caseStudyIds: string[];
   hasDirectExperience: boolean;
   featured: boolean;
-  primarySector?: boolean; // Featured in the 6-industry homepage finder
+  primarySector?: boolean; // Featured in the 9-industry directory & homepage finder
 }

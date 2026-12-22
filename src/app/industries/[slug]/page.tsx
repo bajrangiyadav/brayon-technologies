@@ -24,6 +24,8 @@ import Button from "@/components/common/Button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { industries, getIndustryBySlug } from "@/data/industries";
 import { caseStudies } from "@/data/caseStudies";
+import { getServiceBySlug } from "@/data/servicesData";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -46,12 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${industry.name} Software Solutions`,
     description: industry.description,
     alternates: {
-      canonical: `/industries/${industry.slug}`,
+      canonical: `${SITE_URL}/industries/${industry.slug}`,
     },
     openGraph: {
-      title: `${industry.name} Software Solutions | BRAYON Technologies`,
+      title: `${industry.name} Software Solutions | ${COMPANY_INFO.name}`,
       description: industry.description,
-      url: `https://brayontech.com/industries/${industry.slug}`,
+      url: `${SITE_URL}/industries/${industry.slug}`,
+      siteName: COMPANY_INFO.name,
       type: "website",
     },
   };
@@ -68,26 +71,29 @@ export default async function IndustryDetailPage({ params }: Props) {
   const relatedCaseStudies = caseStudies.filter((cs) =>
     industry.caseStudyIds.includes(cs.slug)
   );
+  const relevantServices = (industry.relevantServiceSlugs || [])
+    .map((s) => getServiceBySlug(s))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
   const otherIndustries = industries
     .filter((i) => i.primarySector && i.slug !== industry.slug)
-    .slice(0, 5);
+    .slice(0, 8);
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://brayontech.com" },
-      { "@type": "ListItem", position: 2, name: "Industries", item: "https://brayontech.com/industries" },
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Industries", item: `${SITE_URL}/industries` },
       {
         "@type": "ListItem",
         position: 3,
         name: industry.name,
-        item: `https://brayontech.com/industries/${industry.slug}`,
+        item: `${SITE_URL}/industries/${industry.slug}`,
       },
     ],
   };
 
-  const whatsappUrl = `https://wa.me/917385121432?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=${encodeURIComponent(
     `Hi Bajrangi, I would like to discuss a custom software solution for the ${industry.name} industry.`
   )}`;
 
@@ -290,6 +296,65 @@ export default async function IndustryDetailPage({ params }: Props) {
                     </div>
                   </div>
                 ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        {/* Use Cases & Relevant Services */}
+        {(industry.useCases?.length || relevantServices.length > 0) && (
+          <Section spacing="lg" borderBottom>
+            <Container>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {industry.useCases && industry.useCases.length > 0 && (
+                  <div className="lg:col-span-7 space-y-5">
+                    <Eyebrow>PRACTICAL USE CASES</Eyebrow>
+                    <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                      Example {industry.shortName || industry.name} Workflows
+                    </h2>
+                    <div className="space-y-3">
+                      {industry.useCases.map((uc, idx) => (
+                        <div
+                          key={uc}
+                          className="p-5 rounded-2xl bg-[#090e1b] border border-white/[0.08] flex items-start gap-3.5"
+                        >
+                          <span className="font-mono text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/25 px-2 py-1 rounded shrink-0">
+                            0{idx + 1}
+                          </span>
+                          <p className="text-sm text-slate-200 leading-relaxed">{uc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {relevantServices.length > 0 && (
+                  <div className="lg:col-span-5 space-y-5">
+                    <Eyebrow>RELEVANT SERVICES</Eyebrow>
+                    <h2 className="text-2xl font-semibold text-white">
+                      Capabilities Applied
+                    </h2>
+                    <div className="space-y-3">
+                      {relevantServices.map((srv) => (
+                        <Link
+                          key={srv.slug}
+                          href={`/services/${srv.slug}`}
+                          className="group p-4 rounded-xl bg-[#0d1322] border border-white/[0.08] hover:border-blue-500/40 transition-colors flex items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-mono text-blue-400 uppercase tracking-wider">
+                              Category {srv.categoryCode}
+                            </div>
+                            <div className="text-sm font-semibold text-white group-hover:text-blue-300 truncate">
+                              {srv.shortTitle}
+                            </div>
+                          </div>
+                          <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-blue-400 shrink-0" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </Container>
           </Section>

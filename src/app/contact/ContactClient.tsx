@@ -27,14 +27,18 @@ import { submitLead, LeadSubmissionResponse } from "@/services/crm/contactServic
 import { useAnalytics } from "@/hooks/useAnalytics";
 
 const PROJECT_CATEGORIES = [
-  { title: "Website / Brand Presence", tag: "Fast Web" },
+  { title: "Web & Website Development", tag: "Sites & Portals" },
   { title: "E-Commerce Platform", tag: "D2C & B2B Store" },
-  { title: "Custom Software", tag: "Bespoke Workflows" },
   { title: "CRM / ERP System", tag: "Operations Backbone" },
-  { title: "Mobile App (iOS & Android)", tag: "Cross-Platform" },
-  { title: "Existing Software Upgrade", tag: "Legacy Migration" },
-  { title: "AI Automation & Bots", tag: "Smart Workflows" },
-  { title: "Other Requirement", tag: "Custom Scope" },
+  { title: "Custom Software", tag: "Bespoke Workflows" },
+  { title: "Mobile App (iOS & Android)", tag: "React Native / Flutter" },
+  { title: "AI & Automation", tag: "Smart Workflows" },
+  { title: "Cloud & DevOps", tag: "Hosting & CI/CD" },
+  { title: "API & System Integration", tag: "Gateways & Sync" },
+  { title: "Cybersecurity & QA Testing", tag: "Hardening & Audits" },
+  { title: "UI/UX & Product Design", tag: "Figma & Systems" },
+  { title: "Digital Marketing & SEO", tag: "Tech SEO & Growth" },
+  { title: "IT Consulting & Maintenance", tag: "Advisory & AMC" },
 ];
 
 const BUDGET_OPTIONS = [
@@ -59,17 +63,32 @@ function matchCategory(raw: string | null): string {
   if (lower.includes("crm") || lower.includes("erp") || lower.includes("billing") || lower.includes("inventory") || lower.includes("stock")) {
     return "CRM / ERP System";
   }
-  if (lower.includes("mobile") || lower.includes("app")) {
+  if (lower.includes("mobile") || lower.includes("flutter") || lower.includes("react native")) {
     return "Mobile App (iOS & Android)";
   }
-  if (lower.includes("website") || lower.includes("web presence")) {
-    return "Website / Brand Presence";
+  if (lower.includes("website") || lower.includes("web &") || lower.includes("portal")) {
+    return "Web & Website Development";
   }
   if (lower.includes("ai") || lower.includes("bot") || lower.includes("automation")) {
-    return "AI Automation & Bots";
+    return "AI & Automation";
   }
-  if (lower.includes("upgrade") || lower.includes("migration") || lower.includes("legacy")) {
-    return "Existing Software Upgrade";
+  if (lower.includes("cloud") || lower.includes("devops") || lower.includes("hosting") || lower.includes("docker")) {
+    return "Cloud & DevOps";
+  }
+  if (lower.includes("api") || lower.includes("integration") || lower.includes("webhook")) {
+    return "API & System Integration";
+  }
+  if (lower.includes("cyber") || lower.includes("security") || lower.includes("qa") || lower.includes("testing") || lower.includes("vapt")) {
+    return "Cybersecurity & QA Testing";
+  }
+  if (lower.includes("ui") || lower.includes("ux") || lower.includes("design") || lower.includes("figma")) {
+    return "UI/UX & Product Design";
+  }
+  if (lower.includes("seo") || lower.includes("marketing") || lower.includes("growth")) {
+    return "Digital Marketing & SEO";
+  }
+  if (lower.includes("consult") || lower.includes("mainten") || lower.includes("amc") || lower.includes("upgrade") || lower.includes("retainer") || lower.includes("discovery")) {
+    return "IT Consulting & Maintenance";
   }
   return "Custom Software";
 }
@@ -340,9 +359,15 @@ export default function ContactClient() {
                       onClick={() =>
                         trackCTA("WhatsApp Direct", "contact_sidebar", "https://wa.me/917385121432")
                       }
-                      className="text-sm font-medium text-white hover:text-emerald-400 transition-colors"
+                      className="text-sm font-medium text-white hover:text-emerald-400 transition-colors block"
                     >
-                      +91 73851 21432
+                      WhatsApp: +91 73851 21432
+                    </a>
+                    <a
+                      href="tel:+917385121432"
+                      className="text-xs text-slate-400 hover:text-blue-400 transition-colors block mt-0.5"
+                    >
+                      Click to call directly
                     </a>
                   </div>
                 </div>

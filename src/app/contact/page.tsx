@@ -4,20 +4,21 @@ import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsAppButton from "@/components/common/FloatingWhatsAppButton";
 import ContactClient from "./ContactClient";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contact Engineering & Project Consultation",
   description:
     "Request a project quote or book a free consultation directly with Founder & Solutions Architect Bajrangi Yadav. Typical response within 3 business hours.",
   alternates: {
-    canonical: "/contact",
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: "Contact BRAYON Technologies — Project Inquiry & Free Consultation",
     description:
       "Share your project requirements directly with senior engineering leadership. Clear scope, timeline, and investment estimate within 24 hours.",
-    url: "https://brayontech.com/contact",
-    siteName: "BRAYON Technologies",
+    url: `${SITE_URL}/contact`,
+    siteName: COMPANY_INFO.name,
     type: "website",
   },
   twitter: {
@@ -35,7 +36,7 @@ export default function ContactPage() {
     name: "Contact BRAYON Technologies",
     description:
       "Get in touch directly with Founder & Solutions Architect Bajrangi Yadav for software engineering projects.",
-    url: "https://brayontech.com/contact",
+    url: `${SITE_URL}/contact`,
     mainEntity: {
       "@type": "Person",
       name: "Bajrangi Yadav",

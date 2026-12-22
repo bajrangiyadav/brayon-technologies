@@ -1,71 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 80" fill="none" role="img" aria-label="BRAYON Technologies">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="blueGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00D2FF" />
-      <stop offset="50%" stop-color="#0066FF" />
-      <stop offset="100%" stop-color="#0047BA" />
+    <linearGradient id="bPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="bTopLoop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#1D4ED8" />
     </linearGradient>
     <linearGradient id="arrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00D2FF" />
-      <stop offset="100%" stop-color="#38BDF8" />
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#7DD3FC" />
     </linearGradient>
     <linearGradient id="aChevron" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00D2FF" />
-      <stop offset="100%" stop-color="#0066FF" />
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
     </linearGradient>
-    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
   </defs>
 
-  <!-- ICON MARK (Left) -->
-  <g transform="translate(6, 6) scale(0.68)">
-    <!-- Top Loop of B -->
-    <path d="M18 10 H58 C72 10 82 18 82 32 C82 43 74 50 63 53 L32 53 L18 53 Z" fill="#0E224E" />
-    <path d="M26 18 H56 C65 18 72 23 72 32 C72 40 65 45 56 45 H38 Z" fill="#0A1128" />
-
-    <!-- Bottom Loop of B -->
-    <path d="M18 53 H65 C80 53 90 62 90 77 C90 92 78 102 61 102 H18 Z" fill="url(#blueGlow)" />
-    <path d="M26 62 H60 C71 62 78 68 78 77 C78 86 71 92 60 92 H26 Z" fill="#070B19" />
-
-    <!-- Back Spine -->
-    <path d="M16 10 H30 V102 H16 Z" fill="url(#blueGlow)" />
-
-    <!-- Aerodynamic Rocket / Arrow Cutting Through -->
-    <path d="M4 68 Q40 48 88 24 L82 14 L114 10 L108 42 L100 32 Q54 55 12 74 Z" fill="url(#arrowGrad)" filter="url(#subtleGlow)" />
+  <!-- ICON MARK (Left, crisp & transparent counters) -->
+  <g transform="translate(4, 5) scale(0.68)">
+    <!-- Combined B shape with genuine transparent inner bowls -->
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M16 10 H58 C73 10 83 18 83 32 C83 41 78 48 69 51.5 C81 55 89 63.5 89 76.5 C89 92 77 102 60 102 H16 V10 Z M30 22 V45 H55 C64 45 70 40.5 70 33.5 C70 26.5 64 22 55 22 H30 Z M30 57 V90 H59 C69.5 90 75.5 84.5 75.5 73.5 C75.5 62.5 69.5 57 59 57 H30 Z"
+      fill="url(#bPrimary)"
+    />
+    <!-- Subtle top-bowl highlight for depth on dark navy -->
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M16 10 H58 C73 10 83 18 83 32 C83 41 78 48 69 51.5 H16 V10 Z M30 22 V45 H55 C64 45 70 40.5 70 33.5 C70 26.5 64 22 55 22 H30 Z"
+      fill="url(#bTopLoop)"
+      opacity="0.45"
+    />
+    <!-- Signature upward growth arrow -->
+    <path
+      d="M3 72 Q42 50 86 24 L80 14 L112 10 L104 42 L97 32 Q52 57 10 78 Z"
+      fill="url(#arrowGrad)"
+    />
   </g>
 
-  <!-- WORDMARK: BRAYON -->
-  <g transform="translate(94, 16)">
+  <!-- WORDMARK: BRAYON (x: 92 -> 346, width: 254, center: 127 local) -->
+  <g transform="translate(92, 14)">
     <!-- B -->
-    <path d="M0 0 H18 C26 0 31 3.5 31 10 C31 14.5 28 17.5 24 19 C29 20.5 32 24.5 32 30 C32 37 26 41 18 41 H0 V0 Z M8.5 7.5 V15.5 H17 C21 15.5 23 13.5 23 11.5 C23 9.5 21 7.5 17 7.5 H8.5 Z M8.5 23.5 V33.5 H18 C22 33.5 24 31 24 28.5 C24 26 22 23.5 18 23.5 H8.5 Z" fill="#FFFFFF" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0 H18 C26 0 31 3.5 31 10 C31 14.5 28 17.5 24 19 C29 20.5 32 24.5 32 30 C32 37 26 41 18 41 H0 V0 Z M8.5 7.5 V15.5 H17 C21 15.5 23 13.5 23 11.5 C23 9.5 21 7.5 17 7.5 H8.5 Z M8.5 23.5 V33.5 H18 C22 33.5 24 31 24 28.5 C24 26 22 23.5 18 23.5 H8.5 Z" fill="#FFFFFF" />
 
     <!-- R -->
-    <path d="M40 0 H58 C67 0 73 5 73 14 C73 21 68 25 61 26.5 L74 41 H62.5 L51 27 H48.5 V41 H40 V0 Z M48.5 7.5 V19.5 H57 C61.5 19.5 64 17.5 64 13.5 C64 9.5 61.5 7.5 57 7.5 H48.5 Z" fill="#FFFFFF" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M40 0 H58 C67 0 73 5 73 14 C73 21 68 25 61 26.5 L74 41 H62.5 L51 27 H48.5 V41 H40 V0 Z M48.5 7.5 V19.5 H57 C61.5 19.5 64 17.5 64 13.5 C64 9.5 61.5 7.5 57 7.5 H48.5 Z" fill="#FFFFFF" />
 
-    <!-- A (Signature Chevron Peak) -->
-    <g transform="translate(80, 0)">
-      <path d="M19 0 L38 41 H27.5 L19 21 L10.5 41 H0 L19 0 Z" fill="url(#aChevron)" filter="url(#subtleGlow)" />
-      <polygon points="19,16 13,29 25,29" fill="#070B19" />
+    <!-- A (Signature Chevron Peak, transparent inner counter) -->
+    <g transform="translate(79, 0)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M19 0 L38 41 H28.5 L24.5 32 H13.5 L9.5 41 H0 L19 0 Z M19 13 L15.8 25 H22.2 L19 13 Z" fill="url(#aChevron)" />
     </g>
 
-    <!-- Y -->
-    <path d="M126 0 L137.5 20 L149 0 H159 L142.5 26 V41 H134 V26 L117.5 0 H126 Z" fill="#FFFFFF" />
+    <!-- Y (clean symmetric geometry) -->
+    <path d="M121 0 H130.5 L139.5 19 L148.5 0 H158 L144 26.5 V41 H135 V26.5 L121 0 Z" fill="#FFFFFF" />
 
-    <!-- O -->
-    <path d="M165 20.5 C165 9 174 0 186.5 0 C199 0 208 9 208 20.5 C208 32 199 41 186.5 41 C174 41 165 32 165 20.5 Z M174 20.5 C174 27.5 179 33.5 186.5 33.5 C194 33.5 199 27.5 199 20.5 C199 13.5 194 7.5 186.5 7.5 C179 7.5 174 13.5 174 20.5 Z" fill="#FFFFFF" />
+    <!-- O (transparent inner counter) -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M164 20.5 C164 9 173 0 185.5 0 C198 0 207 9 207 20.5 C207 32 198 41 185.5 41 C173 41 164 32 164 20.5 Z M173 20.5 C173 27.5 178 33.5 185.5 33.5 C193 33.5 198 27.5 198 20.5 C198 13.5 193 7.5 185.5 7.5 C178 7.5 173 13.5 173 20.5 Z" fill="#FFFFFF" />
 
     <!-- N -->
-    <path d="M217 0 H225.5 L245 28 V0 H253.5 V41 H245 L225.5 13 V41 H217 V0 Z" fill="#FFFFFF" />
+    <path d="M216 0 H224.5 L244 28 V0 H252.5 V41 H244 L224.5 13 V41 H216 V0 Z" fill="#FFFFFF" />
   </g>
 
-  <!-- SUBTEXT: TECHNOLOGIES -->
-  <g transform="translate(95, 68)">
-    <line x1="0" y1="-5" x2="35" y2="-5" stroke="#0066FF" stroke-width="1.8" />
-    <text x="46" y="0" fill="#94A3B8" font-family="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" font-weight="700" font-size="10" letter-spacing="4.2">TECHNOLOGIES</text>
-    <line x1="218" y1="-5" x2="253" y2="-5" stroke="#0066FF" stroke-width="1.8" />
-    <text x="264" y="0" fill="#38BDF8" font-family="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" font-weight="800" font-size="8.5" letter-spacing="2">BEYOND.</text>
+  <!-- SUBTEXT: TECHNOLOGIES (perfectly centered under BRAYON) -->
+  <g transform="translate(92, 68)">
+    <line x1="0" y1="-3.5" x2="48" y2="-3.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" />
+    <text
+      x="126.25"
+      y="0"
+      text-anchor="middle"
+      fill="#94A3B8"
+      font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      font-weight="700"
+      font-size="10.2"
+      letter-spacing="4.6"
+    >TECHNOLOGIES</text>
+    <line x1="204.5" y1="-3.5" x2="252.5" y2="-3.5" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" />
   </g>
 </svg>

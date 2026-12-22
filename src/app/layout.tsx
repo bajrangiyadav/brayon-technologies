@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,15 +23,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://brayontech.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "BRAYON Technologies | Custom Software, Web & Cloud Engineering",
+    default: "BRAYON Technologies | IT Services, Custom Software, Web & Cloud Engineering",
     template: "%s | BRAYON Technologies",
   },
   description:
-    "BRAYON Technologies builds reliable custom websites, e-commerce platforms, CRM/ERP systems, and mobile apps tailored around how your business operates.",
-  applicationName: "BRAYON Technologies",
-  authors: [{ name: "Bajrangi Yadav", url: "https://brayontech.com" }],
+    "BRAYON Technologies builds reliable custom websites, e-commerce platforms, CRM/ERP systems, mobile apps, and automation tailored around how your business operates.",
+  applicationName: COMPANY_INFO.name,
+  authors: [{ name: COMPANY_INFO.founder.name, url: SITE_URL }],
   generator: "Next.js",
   keywords: [
     "custom software development company",
@@ -64,10 +65,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./",
     languages: {
-      "en-US": "https://brayontech.com",
-      "en-GB": "https://brayontech.com",
-      "en-IN": "https://brayontech.com",
-      "x-default": "https://brayontech.com",
+      "en-US": SITE_URL,
+      "en-GB": SITE_URL,
+      "en-IN": SITE_URL,
+      "x-default": SITE_URL,
     },
   },
   icons: {
@@ -82,9 +83,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "BRAYON Technologies | Custom Software, Web & Cloud Engineering",
     description:
-      "Enterprise software development, modern web applications, high-performance cloud systems, and custom business automation. Partner directly with senior engineering leadership.",
-    url: "https://brayontech.com",
-    siteName: "BRAYON Technologies",
+      "Full-stack IT services, modern web applications, e-commerce, CRM/ERP platforms, mobile apps, and workflow automation led by senior engineering leadership.",
+    url: SITE_URL,
+    siteName: COMPANY_INFO.name,
     locale: "en_US",
     type: "website",
     images: [
@@ -130,25 +131,24 @@ export default function RootLayout({
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "@id": "https://brayontech.com/#organization",
-    name: "BRAYON Technologies",
-    alternateName: ["BRAYON Tech", "BRAYON"],
-    legalName: "BRAYON Technologies",
-    url: "https://brayontech.com",
-    logo: "https://brayontech.com/brayon-icon-square.png",
-    image: "https://brayontech.com/brayon-logo-showcase.png",
-    description:
-      "BRAYON Technologies is an enterprise custom software development company engineering scalable web applications, SaaS MVPs, ERP automation, and cloud platforms.",
-    slogan: "Technology. Innovation. Beyond.",
+    "@id": `${SITE_URL}/#organization`,
+    name: COMPANY_INFO.name,
+    alternateName: COMPANY_INFO.alternateNames,
+    legalName: COMPANY_INFO.legalName,
+    url: SITE_URL,
+    logo: `${SITE_URL}/brayon-icon-square.png`,
+    image: `${SITE_URL}/brayon-logo-showcase.png`,
+    description: COMPANY_INFO.description,
+    slogan: COMPANY_INFO.slogan,
     sameAs: [
-      "https://github.com/bajrangiyadav",
-      "https://github.com/bajrangiyadav/brayon-technologies"
+      COMPANY_INFO.social.github,
+      COMPANY_INFO.social.githubRepo,
     ],
     founder: {
       "@type": "Person",
-      name: "Bajrangi Yadav",
-      jobTitle: "Founder & Technology Lead",
-      url: "https://brayontech.com/#founder",
+      name: COMPANY_INFO.founder.name,
+      jobTitle: COMPANY_INFO.founder.title,
+      url: `${SITE_URL}/about`,
     },
     telephone: "+91-7385121432",
     email: "hello@brayontech.com",

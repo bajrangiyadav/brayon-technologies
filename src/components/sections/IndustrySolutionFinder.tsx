@@ -9,6 +9,9 @@ import {
   Truck,
   HeartPulse,
   Rocket,
+  Landmark,
+  Building2,
+  Briefcase,
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
@@ -24,6 +27,9 @@ const INDUSTRY_ICONS: Record<string, React.ElementType> = {
   logistics: Truck,
   healthcare: HeartPulse,
   startups: Rocket,
+  finance: Landmark,
+  "real-estate": Building2,
+  "professional-services": Briefcase,
 };
 
 export function IndustrySolutionFinder() {
@@ -56,7 +62,7 @@ export function IndustrySolutionFinder() {
         <div
           role="tablist"
           aria-label="Select your industry"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-2 mb-8"
         >
           {primaryIndustries.map((ind) => {
             const Icon = INDUSTRY_ICONS[ind.slug] || Rocket;

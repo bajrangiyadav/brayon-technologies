@@ -48,6 +48,12 @@ export const caseStudies: CaseStudy[] = [
       "Administrative Management Scaffolding",
       "SEO & Mobile-First Responsive Layout",
     ],
+    contribution: [
+      "Portal information architecture and responsive frontend implementation",
+      "Roll-number student and certificate lookup database indexing",
+      "Course directory, admission form, and branch inquiry workflows",
+      "Production deployment and ongoing technical support",
+    ],
     technologies: [
       "php",
       "mysql",
@@ -140,6 +146,12 @@ export const caseStudies: CaseStudy[] = [
       "Computer Skill Certification (OCC Uttama)",
       "Student Inquiry & Admission Routing",
     ],
+    contribution: [
+      "Institutional web portal development and bilingual Hindi/English layout",
+      "Indexed student result lookup workflows and examination center pages",
+      "Role-separated admin and center portal integration",
+      "Production maintenance and examination-cycle technical support",
+    ],
     technologies: [
       "javascript",
       "html-css",
@@ -230,6 +242,12 @@ export const caseStudies: CaseStudy[] = [
       "Mobile-Responsive Storefront",
       "Automated Email & SMS Order Confirmations",
     ],
+    contribution: [
+      "Full-stack Laravel storefront and responsive catalog UI",
+      "Database schema design for products, orders, and wholesale pricing tiers",
+      "Payment gateway checkout and admin management panel implementation",
+      "Production Linux hosting setup, SSL configuration, and deployment",
+    ],
     technologies: ["php", "laravel", "mysql", "javascript", "tailwind", "rest-apis", "razorpay"],
     architecture: {
       frontend: ["Responsive Blade / Tailwind Layouts", "Vanilla JS & Alpine State Handlers"],
@@ -305,6 +323,12 @@ export const caseStudies: CaseStudy[] = [
       "Category & Dietary Filtering",
       "Customer Sign-In & Cart Checkout",
     ],
+    contribution: [
+      "Responsive D2C e-commerce UI and category/dietary filtering",
+      "Multi-weight product variant selection, cart, and order tracking flows",
+      "Pincode delivery checker, combo gifting, and bulk inquiry integration",
+      "Deployment and storefront performance optimization",
+    ],
     technologies: ["react", "nextjs", "typescript", "tailwind", "nodejs", "mysql"],
     architecture: {
       frontend: ["Next.js App Router", "Tailwind CSS", "Responsive Product Catalog"],
@@ -377,6 +401,12 @@ export const caseStudies: CaseStudy[] = [
       "Multi-City Locations & Client Showcase",
       "WhatsApp & Direct Call Integration",
     ],
+    contribution: [
+      "Responsive web platform UX/UI and service architecture",
+      "Inline Book a Driver request form and vehicle tracking entry workflow",
+      "WhatsApp, click-to-call, and multi-city service showcase integration",
+      "SSL deployment and mobile responsiveness hardening",
+    ],
     technologies: ["react", "typescript", "nodejs", "postgresql", "tailwind", "rest-apis"],
     architecture: {
       frontend: ["Responsive React Web Platform", "Mobile-First Booking UI"],
@@ -415,7 +445,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Enterprise",
     industry: "Enterprise SaaS & HR Tech",
     clientId: "CLIENT_06",
-    clientDisplayName: "Enterprise HR SaaS Client",
+    clientDisplayName: "Private Enterprise Client (Confidential)",
     shortDescription:
       "A multi-tenant employee lifecycle, attendance tracking, leave management, and automated salary slip generator built for growing businesses.",
     overview:
@@ -447,6 +477,12 @@ export const caseStudies: CaseStudy[] = [
       "Automated Monthly Payroll Calculation",
       "Instant PDF Payslip Generation",
       "Biometric & Clock-in Log Synchronization",
+    ],
+    contribution: [
+      "Multi-tenant Next.js frontend and Laravel REST API architecture",
+      "Database schema for employee records, leave approvals, and payroll",
+      "Queue-driven PDF payslip generation and role-based access control",
+      "Private enterprise deployment and security configuration",
     ],
     technologies: ["nextjs", "typescript", "laravel", "mysql", "redis", "tailwind"],
     architecture: {
@@ -520,6 +556,12 @@ export const caseStudies: CaseStudy[] = [
       "Fleet Overview & Why Choose Us Sections",
       "Direct Quote & WhatsApp Booking CTAs",
       "Mobile-Responsive Navigation & Layout",
+    ],
+    contribution: [
+      "Information architecture and responsive Next.js website build",
+      "Service, fleet, and industry coverage sections tailored for commercial shippers",
+      "Direct Get Quote, WhatsApp booking, and click-to-call conversion flows",
+      "HTTPS cloud deployment and mobile optimization",
     ],
     technologies: ["nextjs", "react", "typescript", "tailwind"],
     architecture: {
@@ -600,6 +642,12 @@ export const caseStudies: CaseStudy[] = [
       "Festive Hampers, Combos & Bulk Orders",
       "Customer Accounts (Login / Signup)",
       "Floating WhatsApp Customer Support",
+    ],
+    contribution: [
+      "Mobile-first storefront UX and 10+ visual category navigation",
+      "Inline 250g / 500g / 1kg variant state, wishlist, and cart flows",
+      "Bulk order inquiry route, customer account flow, and WhatsApp support widget",
+      "Production HTTPS deployment and asset optimization",
     ],
     technologies: ["nextjs", "react", "typescript", "tailwind", "rest-apis"],
     architecture: {

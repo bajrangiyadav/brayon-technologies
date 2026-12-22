@@ -10,19 +10,21 @@ import Button from "@/components/common/Button";
 import FadeUp from "@/components/animations/FadeUp";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about BRAYON Technologies, founded by Bajrangi Yadav in Mumbai. We build dependable web, e-commerce, CRM/ERP, and mobile software directly with business owners.",
   alternates: {
-    canonical: "/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: "About BRAYON Technologies",
     description:
       "Direct senior leadership, clear communication, and practical software built around your business.",
-    url: "https://brayontech.com/about",
+    url: `${SITE_URL}/about`,
+    siteName: COMPANY_INFO.name,
   },
 };
 

@@ -12,6 +12,7 @@ import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { technologies } from "@/data/technologies";
 import { TechnologyCategory } from "@/types/technology";
 import { caseStudies } from "@/data/caseStudies";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 import { Code, Server, Database, Cpu, Cloud, Layers, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -19,13 +20,14 @@ export const metadata: Metadata = {
   description:
     "The proven tools BRAYON Technologies uses to build reliable websites, business software, online stores, and mobile apps.",
   alternates: {
-    canonical: "/technology",
+    canonical: `${SITE_URL}/technology`,
   },
   openGraph: {
     title: "Technology Stack | BRAYON Technologies",
     description:
       "Proven, well-supported technologies chosen to match each project's requirements.",
-    url: "https://brayontech.com/technology",
+    url: `${SITE_URL}/technology`,
+    siteName: COMPANY_INFO.name,
   },
 };
 

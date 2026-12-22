@@ -18,19 +18,21 @@ import {
   Plug,
   ArrowRight,
 } from "lucide-react";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: "AI & Workflow Automation",
   description:
     "Practical AI and business automation built by BRAYON Technologies to save staff time on inquiries, documents, follow-ups, and reporting.",
   alternates: {
-    canonical: "/brayon-ai",
+    canonical: `${SITE_URL}/brayon-ai`,
   },
   openGraph: {
     title: "AI & Workflow Automation | BRAYON Technologies",
     description:
       "Simple, practical automation connected to your existing business tools.",
-    url: "https://brayontech.com/brayon-ai",
+    url: `${SITE_URL}/brayon-ai`,
+    siteName: COMPANY_INFO.name,
   },
 };
 

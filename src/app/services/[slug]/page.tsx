@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/layout/Footer";
+import FloatingWhatsAppButton from "@/components/common/FloatingWhatsAppButton";
 import Container from "@/components/common/Container";
 import Section from "@/components/common/Section";
 import Eyebrow from "@/components/common/Eyebrow";
@@ -11,19 +12,18 @@ import Button from "@/components/common/Button";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import FadeUp from "@/components/animations/FadeUp";
 import {
-  servicesData,
   getServiceBySlug,
   getAllServiceSlugs,
+  getDeliveryModelMeta,
 } from "@/data/servicesData";
 import { caseStudies } from "@/data/caseStudies";
 import {
   CheckCircle2,
   ArrowRight,
-  ShieldCheck,
-  Clock,
   Sparkles,
   ExternalLink,
   HelpCircle,
+  Info,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
@@ -91,6 +91,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const relatedProjects = caseStudies.filter((cs) =>
     service.relatedCaseStudySlugs.includes(cs.slug)
   );
+  const deliveryMeta = getDeliveryModelMeta(service.deliveryModel);
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -190,9 +191,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
               <div className="lg:col-span-8 space-y-5">
                 <FadeUp delay={0.05}>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-xs uppercase tracking-wider font-semibold">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{service.category}</span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-xs uppercase tracking-wider font-semibold">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Category {service.categoryCode} · {service.category}</span>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs border ${deliveryMeta.className}`}
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                      <span>{deliveryMeta.label}</span>
+                    </span>
                   </div>
                 </FadeUp>
 
@@ -254,6 +263,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       </p>
                     </div>
 
+                    <div className="space-y-1 text-xs">
+                      <span className="text-slate-400 font-mono block">Delivery Model:</span>
+                      <p className="text-slate-200 leading-relaxed">
+                        {service.deliveryNote}
+                      </p>
+                    </div>
+
                     <div className="space-y-2 pt-2 border-t border-white/[0.06] text-xs font-mono">
                       <div className="flex items-center gap-2 text-slate-300">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -265,7 +281,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       </div>
                       <div className="flex items-center gap-2 text-slate-300">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>30-Day Hypercare Warranty</span>
+                        <span>30-Day Post-Launch Warranty</span>
                       </div>
                     </div>
                   </div>
@@ -323,13 +339,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </Container>
         </Section>
 
-        {/* Section: Key Capabilities */}
+        {/* Section: Sub-Services & Key Capabilities */}
         <Section spacing="lg" borderBottom className="bg-[#060a16]">
           <Container>
             <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
               <Eyebrow>CORE DELIVERABLES</Eyebrow>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-                Key Features &amp; Capabilities
+                Sub-Services &amp; Capabilities
               </h2>
             </div>
 
@@ -346,6 +362,24 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </div>
               ))}
             </div>
+
+            {service.subServices.length > 0 && (
+              <div className="mt-10 pt-8 border-t border-white/[0.08]">
+                <div className="text-xs font-mono uppercase tracking-wider text-slate-400 text-center mb-5">
+                  Included Sub-Services
+                </div>
+                <div className="flex flex-wrap justify-center gap-2.5 max-w-4xl mx-auto">
+                  {service.subServices.map((sub) => (
+                    <span
+                      key={sub}
+                      className="px-3.5 py-2 rounded-xl bg-[#090e1d] border border-white/[0.08] text-xs text-slate-200"
+                    >
+                      {sub}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </Container>
         </Section>
 
@@ -523,6 +557,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </main>
 
       <Footer />
+      <FloatingWhatsAppButton />
     </div>
   );
 }

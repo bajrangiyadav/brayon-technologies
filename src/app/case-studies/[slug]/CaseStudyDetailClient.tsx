@@ -124,13 +124,29 @@ export function CaseStudyDetailClient({
         </Container>
       </section>
 
-      {/* Overview */}
+      {/* Overview & Actual Contribution */}
       <Section spacing="lg" borderBottom>
         <Container>
-          <div className="max-w-3xl space-y-4">
-            <Eyebrow>OVERVIEW</Eyebrow>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white">About This Project</h2>
-            <p className="text-base text-slate-300 leading-relaxed">{caseStudy.overview}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <Eyebrow>OVERVIEW &amp; BUSINESS CONTEXT</Eyebrow>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white">About This Project</h2>
+              <p className="text-base text-slate-300 leading-relaxed">{caseStudy.overview}</p>
+            </div>
+
+            {caseStudy.contribution && caseStudy.contribution.length > 0 && (
+              <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0d1322] border border-blue-500/20 space-y-3.5">
+                <Eyebrow>BRAYON&apos;S ACTUAL CONTRIBUTION</Eyebrow>
+                <ul className="space-y-2.5">
+                  {caseStudy.contribution.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </Container>
       </Section>
