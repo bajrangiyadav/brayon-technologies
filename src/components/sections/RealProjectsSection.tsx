@@ -33,7 +33,7 @@ export function RealProjectsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {publishedProjects.map((proj, idx) => (
             <FadeUp key={proj.slug} delay={0.03 * idx}>
-              <div className="group h-full rounded-2xl bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 transition-all flex flex-col justify-between text-left overflow-hidden">
+              <div className="group h-full rounded-2xl bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/45 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/25 transition-all duration-300 flex flex-col justify-between text-left overflow-hidden">
                 <Link
                   href={`/case-studies/${proj.slug}`}
                   className="relative w-full aspect-[16/9] bg-[#070b16] border-b border-white/[0.08] overflow-hidden block"

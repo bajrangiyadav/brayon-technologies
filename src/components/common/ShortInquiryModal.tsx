@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import {
   CheckCircle2,
@@ -76,8 +77,6 @@ export function ShortInquiryModal({
     return () => window.removeEventListener("keydown", handleEsc);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const resetAndClose = () => {
     setSuccessData(null);
     setFieldErrors({});
@@ -146,17 +145,27 @@ export function ShortInquiryModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={defaultTitle}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
-      onClick={resetAndClose}
-    >
-      <div
-        className="relative w-full max-w-lg rounded-3xl bg-[#0a1020] border border-blue-500/30 p-6 sm:p-8 text-left shadow-2xl shadow-blue-950/50 my-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={defaultTitle}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+          onClick={resetAndClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.22, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="relative w-full max-w-lg rounded-3xl bg-[#0a1020] border border-blue-500/30 p-6 sm:p-8 text-left shadow-2xl shadow-blue-950/50 my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
         <button
           type="button"
           onClick={resetAndClose}
@@ -361,8 +370,10 @@ export function ShortInquiryModal({
             </form>
           </>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

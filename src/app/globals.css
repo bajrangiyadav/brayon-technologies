@@ -94,6 +94,82 @@ img, video, canvas, svg {
   display: none;
 }
 
+/* GPU-friendly slow floating tech logo animations (premium & subtle, never frantic) */
+@keyframes brayon-float-y {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes brayon-float-y-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes brayon-float-diag {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(4deg);
+  }
+}
+
+@keyframes brayon-float-orbit {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(10px, -8px, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-10px, -8px, 0) rotate(-3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes brayon-float-tilt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(-8px, -10px, 0) rotate(5deg);
+  }
+}
+
+.animate-brayon-float-y {
+  animation: brayon-float-y var(--float-duration, 12s) ease-in-out var(--float-delay, 0s) infinite;
+}
+.animate-brayon-float-y-reverse {
+  animation: brayon-float-y-reverse var(--float-duration, 13s) ease-in-out var(--float-delay, 0s) infinite;
+}
+.animate-brayon-float-diag {
+  animation: brayon-float-diag var(--float-duration, 14s) ease-in-out var(--float-delay, 0s) infinite;
+}
+.animate-brayon-float-orbit {
+  animation: brayon-float-orbit var(--float-duration, 18s) ease-in-out var(--float-delay, 0s) infinite;
+}
+.animate-brayon-float-tilt {
+  animation: brayon-float-tilt var(--float-duration, 15s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+/* Keep floating tech logos visible above section backdrop and strictly behind cards/text */
+.brayon-tech-section section {
+  background-color: transparent !important;
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,

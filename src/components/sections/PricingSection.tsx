@@ -86,10 +86,10 @@ export function PricingSection() {
           {PRICING_TIERS.map((tier, idx) => (
             <FadeUp key={tier.name} delay={0.04 * idx}>
               <div
-                className={`h-full p-6 rounded-2xl border flex flex-col justify-between text-left transition-colors ${
+                className={`h-full p-6 rounded-2xl border flex flex-col justify-between text-left transition-all duration-300 hover:-translate-y-1 ${
                   tier.featured
-                    ? "bg-[#0d162c] border-blue-500/45 shadow-lg shadow-blue-950/30"
-                    : "bg-[#090e1b] border-white/[0.08] hover:border-blue-500/30"
+                    ? "bg-[#0d162c] border-blue-500/45 shadow-lg shadow-blue-950/30 hover:border-blue-400/70 hover:shadow-blue-900/40"
+                    : "bg-[#090e1b] border-white/[0.08] hover:border-blue-500/35 hover:shadow-lg hover:shadow-black/40"
                 }`}
               >
                 <div className="space-y-4">

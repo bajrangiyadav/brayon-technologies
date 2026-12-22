@@ -86,7 +86,7 @@ export function ServicesOverviewSection() {
               <FadeUp key={service.href} delay={0.04 * idx}>
                 <Link
                   href={service.href}
-                  className="group h-full p-6 sm:p-7 rounded-2xl bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 transition-all flex flex-col justify-between text-left"
+                  className="group h-full p-6 sm:p-7 rounded-2xl bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/45 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/25 transition-all duration-300 flex flex-col justify-between text-left"
                 >
                   <div>
                     <div className="w-11 h-11 rounded-xl bg-blue-600/15 border border-blue-500/25 flex items-center justify-center text-blue-400 mb-5 group-hover:bg-blue-600/25 transition-colors">
