@@ -11,6 +11,8 @@ const rawSiteUrl =
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 
+const rawWhatsappEnv = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/[^\d]/g, "");
+
 export const COMPANY_INFO = {
   name: 'BRAYON Technologies',
   legalName: 'BRAYON Technologies',
@@ -34,7 +36,7 @@ export const COMPANY_INFO = {
     salesEmail: 'sales@brayontech.com',
     phone: '+91-7385121432',
     phoneDisplay: '+91 73851 21432',
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917385121432',
+    whatsappNumber: rawWhatsappEnv.length >= 10 ? rawWhatsappEnv : '917385121432',
     address: {
       locality: 'Mumbai',
       region: 'Maharashtra',

@@ -43,14 +43,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!service) {
     return {
-      title: "Service Not Found | BRAYON Technologies",
+      title: "Service Not Found",
     };
   }
 
   const canonicalUrl = `${SITE_URL}/services/${service.slug}`;
 
+  const cleanTitle = service.seoTitle.replace(/\s*\|\s*BRAYON(?:\s+Technologies)?$/i, "");
+
   return {
-    title: service.seoTitle,
+    title: cleanTitle,
     description: service.seoDescription,
     keywords: service.keywords,
     alternates: {

@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Mobile App Development Company India | iOS & Android | BRAYON Technologies",
+  title: "Mobile App Development Company India | iOS & Android",
   description:
     "Cross-platform mobile app development company in India. We build high-performance React Native iOS & Android applications for field operations, customer booking, and commerce with 100% IP ownership.",
   alternates: {

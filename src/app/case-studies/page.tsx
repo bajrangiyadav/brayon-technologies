@@ -7,14 +7,14 @@ import CaseStudiesClient from "./CaseStudiesClient";
 import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Production Work | BRAYON Technologies",
+  title: "Case Studies & Production Work",
   description:
     "Explore real-world software engineering case studies delivered by BRAYON Technologies, including Jay Balaji Computer Education (JBCE), Mumbai Hindi Vidyapeeth (MHVP), SafeGrowTrade, and Ashapura Dry Fruits.",
   alternates: {
     canonical: "/case-studies",
   },
   openGraph: {
-    title: "Case Studies & Production Work | BRAYON Technologies",
+    title: "Case Studies & Production Work",
     description:
       "Real projects. Real engineering. Scalable institutional platforms, wholesale commerce, and workflow automation delivered for real operations.",
     url: `${SITE_URL}/case-studies`,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Case Studies & Production Work | BRAYON Technologies",
+    title: "Case Studies & Production Work",
     description: "Real projects. Real engineering. Scalable platforms delivered for real operations.",
     images: ["/brayon-logo-showcase.png"],
   },

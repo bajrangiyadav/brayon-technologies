@@ -41,6 +41,7 @@ export interface CaseStudy {
   clientId: string;
   clientDisplayName: string;
   liveUrl?: string;
+  deploymentStatus?: "live-client" | "private-client" | "demo";
   shortDescription: string;
   overview: string;
   challenge: CaseStudyChallenge;

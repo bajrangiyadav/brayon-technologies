@@ -60,6 +60,20 @@ export function HeroSection() {
                     Book a Consultation
                   </Button>
                 </div>
+                <div className="pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Direct Founder Leadership
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                    Milestone-Based Delivery
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                    100% Source Code Ownership
+                  </span>
+                </div>
               </FadeUp>
             </div>
 

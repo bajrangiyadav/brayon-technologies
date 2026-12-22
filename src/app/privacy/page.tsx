@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/common/Breadcrumbs";
 
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | BRAYON Technologies",
+  title: "Privacy Policy",
   description: "Privacy Policy, confidentiality practices, and data governance at BRAYON Technologies.",
   alternates: {
     canonical: "/privacy",

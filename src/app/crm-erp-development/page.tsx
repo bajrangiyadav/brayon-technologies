@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom CRM & ERP Software Development Company India | BRAYON Technologies",
+  title: "Custom CRM & ERP Software Development Company India",
   description:
     "Custom CRM and ERP software development in India. Eliminate spreadsheets with centralized multi-branch operational platforms, inventory tracking, role-based security, and automated GST billing.",
   alternates: {

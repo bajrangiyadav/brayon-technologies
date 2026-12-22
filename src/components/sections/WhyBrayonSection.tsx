@@ -52,7 +52,7 @@ export function WhyBrayonSection() {
       icon: Network,
       badge: "Engineered for Growth",
       description:
-        "Decoupled edge-ready frontends, clean REST API boundaries, normalized relational schemas, and asynchronous caching engineered for 10x traffic expansion.",
+        "Decoupled edge-ready frontends, clean REST API boundaries, normalized relational schemas, and asynchronous caching engineered for sustainable growth.",
       proof: "Sub-second response times, zero server lock-ups during peak surges.",
     },
     {

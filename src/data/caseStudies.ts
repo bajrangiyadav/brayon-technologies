@@ -11,6 +11,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_01",
     clientDisplayName: "Jay Balaji Computer Education (ISO 9001:2015 Certified)",
     liveUrl: "https://jbce.in/",
+    deploymentStatus: "live-client",
     shortDescription:
       "A centralized educational web platform engineered for student lifecycle management, course administration, franchise branch operations, and tamper-proof online certificate verification.",
     overview:
@@ -109,6 +110,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_02",
     clientDisplayName: "Mumbai Hindi Vidyapeeth (मुंबई हिन्दी विद्यापीठ)",
     liveUrl: "https://mhvp.org/",
+    deploymentStatus: "live-client",
     shortDescription:
       "A high-concurrency multi-center academic examination platform powering student registrations, examination center administration, and instant online student result publishing.",
     overview:
@@ -205,6 +207,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_03",
     clientDisplayName: "SafeGrowTrade",
     liveUrl: "https://safegrowtrade.com",
+    deploymentStatus: "live-client",
     shortDescription:
       "A complete e-commerce and wholesale trade management platform featuring automated ordering, wholesale tier pricing, secure online payments, and centralized admin panel.",
     overview:
@@ -290,6 +293,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_04",
     clientDisplayName: "Ashapura Dry Fruits",
     liveUrl: "https://ashapuradryfruits.com/",
+    deploymentStatus: "live-client",
     shortDescription:
       "A full-featured online store for dry fruits, nuts, spices, healthy combo packs, and festive/corporate gift hampers with pincode delivery checks and order tracking.",
     overview:
@@ -369,6 +373,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_05",
     clientDisplayName: "DriveZone India Pvt. Ltd.",
     liveUrl: "https://drivezoneindia.com/",
+    deploymentStatus: "live-client",
     shortDescription:
       "Online driver booking and vehicle tracking platform for car pick-up & drop services, doorstep delivery, driver outsourcing, and automotive service center support.",
     overview:
@@ -446,6 +451,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Enterprise SaaS & HR Tech",
     clientId: "CLIENT_06",
     clientDisplayName: "Private Enterprise Client (Confidential)",
+    deploymentStatus: "private-client",
     shortDescription:
       "A multi-tenant employee lifecycle, attendance tracking, leave management, and automated salary slip generator built for growing businesses.",
     overview:
@@ -524,6 +530,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_07",
     clientDisplayName: "SM Logistics",
     liveUrl: "https://www.smlogisticsonline.in/",
+    deploymentStatus: "live-client",
     shortDescription:
       "A clear, conversion-focused logistics platform showcasing road transport (FTL/PTL), container services, ODC cargo, warehousing, fleet details, and quick WhatsApp booking.",
     overview:
@@ -610,6 +617,7 @@ export const caseStudies: CaseStudy[] = [
     clientId: "CLIENT_08",
     clientDisplayName: "Kalratri Dry Fruits",
     liveUrl: "https://kalratridryfruits.com/",
+    deploymentStatus: "live-client",
     shortDescription:
       "A modern online dry fruits storefront featuring categorized shopping, festive gift hampers, multi-weight variants (250g/500g/1kg), wishlist, cart checkout, and bulk order inquiries.",
     overview:

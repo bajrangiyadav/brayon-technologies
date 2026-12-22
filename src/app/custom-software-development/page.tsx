@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom Software Development Company India | BRAYON Technologies",
+  title: "Custom Software Development Company India",
   description:
     "Bespoke custom software development company in India. Partner directly with senior architects to engineer scalable web platforms, SaaS MVPs, and internal workflow tools with 100% IP ownership.",
   alternates: {

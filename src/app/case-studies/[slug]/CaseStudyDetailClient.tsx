@@ -66,6 +66,16 @@ export function CaseStudyDetailClient({
                 <span className="text-slate-500 font-mono">CATEGORY</span>
                 <span className="text-slate-200">{caseStudy.category}</span>
               </div>
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
+                <span className="text-slate-500 font-mono">STATUS</span>
+                {caseStudy.deploymentStatus === "private-client" ? (
+                  <span className="text-amber-300 font-mono">Private / Confidential</span>
+                ) : caseStudy.deploymentStatus === "demo" ? (
+                  <span className="text-blue-300 font-mono">Internal Demo</span>
+                ) : (
+                  <span className="text-emerald-400 font-mono">Live Client Deployment</span>
+                )}
+              </div>
               {caseStudy.liveUrl && (
                 <div className="flex items-center justify-between gap-2 pt-1">
                   <span className="text-slate-500 font-mono">LIVE SITE</span>

@@ -130,7 +130,7 @@ export function Footer() {
                 <span>{COMPANY_INFO.contact.email}</span>
               </a>
               <a
-                href={`tel:${COMPANY_INFO.contact.phone}`}
+                href={`tel:${COMPANY_INFO.contact.phone.replace(/[^+\d]/g, "")}`}
                 className="flex items-center gap-2 hover:text-white transition-colors"
               >
                 <Phone className="w-4 h-4 text-blue-400 shrink-0" />

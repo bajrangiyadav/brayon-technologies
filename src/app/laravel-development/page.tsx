@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Laravel Development Company in Mumbai & India | BRAYON Technologies",
+  title: "Laravel Development Company in Mumbai & India",
   description:
     "Enterprise Laravel development company in Mumbai & India. We engineer high-performance web applications, custom REST APIs, queued worker backends, and scalable databases with 100% code ownership.",
   alternates: {
@@ -287,7 +287,7 @@ export default function LaravelDevelopmentPage() {
             <SectionHeading
               eyebrow="PROVEN IN PRODUCTION"
               title="Verified High-Volume Deployments."
-              description="Real software serving thousands of concurrent users with zero downtime."
+              description="Real web applications built and maintained in production for businesses and institutions."
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

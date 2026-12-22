@@ -35,11 +35,15 @@ export function CaseStudyCard({ caseStudy, featured = false }: CaseStudyCardProp
               <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#070a12]/80 text-blue-300 border border-blue-500/30 backdrop-blur-md">
                 {caseStudy.category}
               </span>
-              {caseStudy.liveUrl && (
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
-                  Live Site
+              {caseStudy.deploymentStatus === "private-client" ? (
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-amber-950/80 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+                  Private Client Build
                 </span>
-              )}
+              ) : caseStudy.liveUrl ? (
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
+                  Live Client Site
+                </span>
+              ) : null}
             </div>
           </div>
 
@@ -100,12 +104,16 @@ export function CaseStudyCard({ caseStudy, featured = false }: CaseStudyCardProp
             <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#070a12]/80 text-slate-200 border border-white/[0.15] backdrop-blur-md">
               {caseStudy.category}
             </span>
-            {caseStudy.liveUrl && (
+            {caseStudy.deploymentStatus === "private-client" ? (
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-950/80 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+                Private Build
+              </span>
+            ) : caseStudy.liveUrl ? (
               <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 backdrop-blur-md inline-flex items-center gap-1">
-                Live
+                Live Client
                 <ExternalLink className="w-2.5 h-2.5" />
               </span>
-            )}
+            ) : null}
           </div>
         </div>
 

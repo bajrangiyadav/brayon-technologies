@@ -45,11 +45,15 @@ export function RealProjectsSection() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-                  {proj.liveUrl && (
-                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/85 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
-                      Live Site
+                  {proj.deploymentStatus === "private-client" ? (
+                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono bg-amber-950/85 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+                      Private Build
                     </span>
-                  )}
+                  ) : proj.liveUrl ? (
+                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/85 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
+                      Live Client
+                    </span>
+                  ) : null}
                 </Link>
 
                 <div className="p-6 flex flex-col justify-between flex-grow">

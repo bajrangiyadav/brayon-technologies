@@ -41,8 +41,8 @@ const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     company: "Mumbai Hindi Vidyapeeth (मुंबई हिन्दी विद्यापीठ)",
     projectContext: "Multi-Center Examination & Online Student Result Publishing Engine",
     quote:
-      "When annual examination results are published, thousands of students access the portal concurrently. Thanks to BRAYON's architecture, the site operated with zero downtime during peak loads, and admission workflows across our multi-state affiliated centers are seamlessly managed from a unified portal.",
-    impactMetric: "Zero downtime during peak result traffic surges across 100+ centers",
+      "When annual examination results are published, candidates access the portal concurrently. BRAYON built the portal and center workflows to serve multi-state examination centers from a unified platform.",
+    impactMetric: "Live production deployment serving affiliated examination centers",
     liveUrl: "https://mhvp.org/",
     icon: Building2,
   },

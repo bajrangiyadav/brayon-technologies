@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) {
     return {
-      title: "Case Study Not Found | BRAYON Technologies",
+      title: "Case Study Not Found",
     };
   }
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${SITE_URL}${project.heroImage}`;
 
   return {
-    title: `${project.title} — Case Study | BRAYON Technologies`,
+    title: `${project.title} — Case Study`,
     description: project.seo.description,
     keywords: project.seo.keywords,
     alternates: {

@@ -154,7 +154,7 @@ export function ServicesSection() {
                   </h3>
 
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Ultra-fast, high-converting web applications and cloud portals engineered for zero layout shift, seamless responsiveness, and 95+ Core Web Vitals on mobile and desktop.
+                    Fast, responsive web applications and cloud portals engineered for layout stability, smooth mobile usability, and strong Core Web Vitals.
                   </p>
 
                   {/* Custom Visual: Mini telemetry block */}

@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "E-Commerce Website & Platform Development Company India | BRAYON Technologies",
+  title: "E-Commerce Website & Platform Development Company India",
   description:
     "High-conversion e-commerce development company in India. We engineer custom B2B wholesale portals, headless Next.js storefronts, dynamic pricing engines, and sub-second checkout workflows.",
   alternates: {

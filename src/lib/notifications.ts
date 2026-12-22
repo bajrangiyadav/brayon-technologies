@@ -2,9 +2,9 @@ import nodemailer from "nodemailer";
 import { LeadRecord } from "@/types/lead";
 import { SITE_URL } from "@/utils/siteConfig";
 
+const rawWhatsappDigits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/[^\d]/g, "");
 export const BUSINESS_WHATSAPP_NUMBER =
-  (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917385121432").replace(/[^\d]/g, "") ||
-  "917385121432";
+  rawWhatsappDigits.length >= 10 ? rawWhatsappDigits : "917385121432";
 
 export function getNotificationConfigStatus() {
   const emailConfigured = Boolean(

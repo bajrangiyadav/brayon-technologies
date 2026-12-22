@@ -23,14 +23,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!insight) {
     return {
-      title: 'Insight Not Found | BRAYON Technologies',
+      title: 'Insight Not Found',
     };
   }
 
   const url = `${SITE_URL}/insights/${insight.slug}`;
 
+  const rawTitle = (insight.seo?.title || insight.title).replace(/\s*\|\s*BRAYON(?:\s+Technologies)?$/i, '');
+
   return {
-    title: `${insight.seo?.title || insight.title} | BRAYON Technologies`,
+    title: rawTitle,
     description: insight.seo?.description || insight.excerpt,
     keywords: insight.seo?.keywords,
     alternates: {
