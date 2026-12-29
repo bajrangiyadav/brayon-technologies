@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import Container from "@/components/common/Container";
 import Section from "@/components/common/Section";
 import Eyebrow from "@/components/common/Eyebrow";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -55,8 +56,8 @@ export default function TermsPage() {
                   <h2 className="text-base font-semibold text-white">4. Inquiries</h2>
                   <p>
                     For contractual inquiries, contact{" "}
-                    <a href="mailto:hello@brayontech.com" className="text-blue-400 hover:underline">
-                      hello@brayontech.com
+                    <a href={`mailto:${COMPANY_INFO.contact.email}`} className="text-blue-400 hover:underline">
+                      {COMPANY_INFO.contact.email}
                     </a>.
                   </p>
                 </section>

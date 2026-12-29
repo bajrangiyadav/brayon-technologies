@@ -7,7 +7,7 @@
 
 // Normalized base URL without trailing slash
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://brayon-technologies.vercel.app';
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.brayontechnologies.com';
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 
@@ -28,12 +28,14 @@ export const COMPANY_INFO = {
     name: 'Bajrangi Yadav',
     role: 'Founder — BRAYON Technologies',
     title: 'Founder & Solutions Architect',
+    email: 'bajrangi@brayontechnologies.com',
     url: `${SITE_URL}/about#founder`,
   },
   contact: {
-    email: 'hello@brayontech.com',
-    supportEmail: 'support@brayontech.com',
-    salesEmail: 'sales@brayontech.com',
+    email: 'info@brayontechnologies.com',
+    founderEmail: 'bajrangi@brayontechnologies.com',
+    supportEmail: 'info@brayontechnologies.com',
+    salesEmail: 'info@brayontechnologies.com',
     phone: '+91-7385121432',
     phoneDisplay: '+91 73851 21432',
     whatsappNumber: rawWhatsappEnv.length >= 10 ? rawWhatsappEnv : '917385121432',

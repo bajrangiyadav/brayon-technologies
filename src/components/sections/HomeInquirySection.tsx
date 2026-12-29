@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 import Container from "../common/Container";
 import Section from "../common/Section";
 import Eyebrow from "../common/Eyebrow";
@@ -181,18 +182,18 @@ export function HomeInquirySection() {
                 </a>
 
                 <a
-                  href="mailto:hello@brayontech.com"
+                  href={`mailto:${COMPANY_INFO.contact.email}`}
                   className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-200 transition-all group min-h-[48px]"
                 >
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0 text-blue-400">
                     <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400 font-semibold">
                       Official Project Inquiries
                     </div>
-                    <div className="text-xs sm:text-sm font-bold font-mono text-white">
-                      hello@brayontech.com
+                    <div className="text-xs sm:text-sm font-bold font-mono text-white break-all">
+                      {COMPANY_INFO.contact.email}
                     </div>
                   </div>
                 </a>

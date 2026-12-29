@@ -167,7 +167,7 @@ export function FeaturedProjectsSection() {
                             <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-amber-500/80" />
                             <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-500/80" />
                             <span className="ml-1 sm:ml-2 font-mono text-[10px] sm:text-[11px] text-slate-400 truncate max-w-[140px] sm:max-w-none">
-                              {project.liveUrl ? project.liveUrl.replace("https://", "") : `${project.slug}.brayontech.com`}
+                              {project.liveUrl ? project.liveUrl.replace("https://", "") : `${project.slug}.brayontechnologies.com`}
                             </span>
                           </div>
                           <span className="text-[9px] sm:text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">

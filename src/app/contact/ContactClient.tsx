@@ -25,6 +25,7 @@ import ScheduleCallModal from "@/components/common/ScheduleCallModal";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { submitLead, LeadSubmissionResponse } from "@/services/crm/contactService";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 
 const PROJECT_CATEGORIES = [
   { title: "Web & Website Development", tag: "Sites & Portals" },
@@ -331,15 +332,21 @@ export default function ContactClient() {
                   <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
                       Direct Email
                     </div>
                     <a
-                      href="mailto:hello@brayontech.com"
-                      className="text-sm font-medium text-white hover:text-blue-400 transition-colors break-all"
+                      href={`mailto:${COMPANY_INFO.contact.email}`}
+                      className="text-sm font-medium text-white hover:text-blue-400 transition-colors break-all block"
                     >
-                      hello@brayontech.com
+                      {COMPANY_INFO.contact.email}
+                    </a>
+                    <a
+                      href={`mailto:${COMPANY_INFO.founder.email}`}
+                      className="text-xs text-slate-400 hover:text-blue-400 transition-colors break-all block mt-0.5"
+                    >
+                      Founder: {COMPANY_INFO.founder.email}
                     </a>
                   </div>
                 </div>

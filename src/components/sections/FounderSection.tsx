@@ -13,6 +13,7 @@ import Section from "../common/Section";
 import Eyebrow from "../common/Eyebrow";
 import FadeUp from "../animations/FadeUp";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 import { GitHubIcon } from "../icons/GitHubIcon";
 
 export function FounderSection() {
@@ -61,9 +62,9 @@ export function FounderSection() {
                   {/* Verified Links */}
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2">
                     <a
-                      href="mailto:hello@brayontech.com"
+                      href={`mailto:${COMPANY_INFO.founder.email}`}
                       className="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white transition-colors"
-                      title="Send Email to Bajrangi Yadav"
+                      title={`Send Email to ${COMPANY_INFO.founder.email}`}
                     >
                       <Mail className="w-4 h-4" />
                     </a>

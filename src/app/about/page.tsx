@@ -97,11 +97,11 @@ export default function AboutPage() {
 
                 <div className="space-y-2.5 pt-2 border-t border-white/[0.06] text-xs font-mono text-slate-300">
                   <a
-                    href="mailto:hello@brayontech.com"
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    href={`mailto:${COMPANY_INFO.founder.email}`}
+                    className="flex items-center gap-2 hover:text-white transition-colors break-all"
                   >
-                    <Mail className="w-3.5 h-3.5 text-blue-400" />
-                    <span>hello@brayontech.com</span>
+                    <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                    <span>{COMPANY_INFO.founder.email}</span>
                   </a>
                   <a
                     href="tel:+917385121432"

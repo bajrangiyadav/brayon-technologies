@@ -4,6 +4,7 @@ import Container from "../common/Container";
 import Section from "../common/Section";
 import Button from "../common/Button";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 
 export function CTASection() {
   return (
@@ -40,11 +41,11 @@ export function CTASection() {
 
           <div className="pt-2">
             <a
-              href="mailto:hello@brayontech.com"
+              href={`mailto:${COMPANY_INFO.contact.email}`}
               className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white transition-colors"
             >
-              <Mail className="w-3.5 h-3.5" />
-              <span>hello@brayontech.com · +91 73851 21432</span>
+              <Mail className="w-3.5 h-3.5 shrink-0" />
+              <span>{COMPANY_INFO.contact.email} · {COMPANY_INFO.contact.phoneDisplay}</span>
             </a>
           </div>
         </div>

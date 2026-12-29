@@ -42,7 +42,7 @@ export default function ContactPage() {
       name: "Bajrangi Yadav",
       jobTitle: "Founder & Solutions Architect",
       telephone: "+91-7385121432",
-      email: "hello@brayontech.com",
+      email: COMPANY_INFO.founder.email,
     },
   };
 

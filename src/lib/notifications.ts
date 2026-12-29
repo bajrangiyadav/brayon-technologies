@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { LeadRecord } from "@/types/lead";
-import { SITE_URL } from "@/utils/siteConfig";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 const rawWhatsappDigits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/[^\d]/g, "");
 export const BUSINESS_WHATSAPP_NUMBER =
@@ -81,22 +81,35 @@ export function buildAdminFollowUpWhatsAppUrl(lead: LeadRecord): string {
 }
 
 export async function sendLeadEmailNotification(lead: LeadRecord): Promise<boolean> {
-  const smtpUser = process.env.GMAIL_USER || process.env.SMTP_USER;
-  const smtpPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS;
-  const recipient = process.env.NOTIFICATION_EMAIL || smtpUser || "bajrangiyadav330@gmail.com";
+  const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
+  const smtpPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpPort = Number(process.env.SMTP_PORT || 465);
+  const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : smtpPort === 465;
+  const recipient = process.env.NOTIFICATION_EMAIL || COMPANY_INFO.founder.email;
 
   if (!smtpUser || !smtpPass || !recipient) {
     return false;
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
+    const transporter = smtpHost
+      ? nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpSecure,
+          auth: {
+            user: smtpUser,
+            pass: smtpPass,
+          },
+        })
+      : nodemailer.createTransport({
+          service: "gmail",
+          auth: {
+            user: smtpUser,
+            pass: smtpPass,
+          },
+        });
 
     const whatsappUrl = buildAdminFollowUpWhatsAppUrl(lead);
     const siteUrl = SITE_URL;

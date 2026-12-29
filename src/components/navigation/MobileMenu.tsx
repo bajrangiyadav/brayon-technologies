@@ -6,6 +6,7 @@ import { X, ArrowRight, Phone, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "../common/Button";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
+import { COMPANY_INFO } from "@/utils/siteConfig";
 
 interface NavItem {
   label: string;
@@ -140,11 +141,11 @@ export function MobileMenu({ isOpen, onClose, items }: MobileMenuProps) {
                   <span>+91 73851 21432 (Phone Call)</span>
                 </a>
                 <a
-                  href="mailto:hello@brayontech.com"
+                  href={`mailto:${COMPANY_INFO.contact.email}`}
                   className="flex items-center gap-2 hover:text-slate-200 transition-colors py-1 px-2"
                 >
-                  <Mail className="w-3.5 h-3.5 text-blue-400" />
-                  <span>hello@brayontech.com</span>
+                  <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                  <span className="break-all">{COMPANY_INFO.contact.email}</span>
                 </a>
               </div>
             </div>
