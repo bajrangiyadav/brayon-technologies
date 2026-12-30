@@ -1,10 +1,20 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, ExternalLink } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 import Container from "../common/Container";
 import BrayonLogo from "../common/BrayonLogo";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
+import { SocialBrandIcon } from "../icons/SocialBrandIcons";
 import { COMPANY_INFO, getActiveSocialProfiles } from "@/utils/siteConfig";
+
+const SOCIAL_HOVER_STYLES: Record<string, string> = {
+  instagram: "hover:text-pink-400 hover:border-pink-500/40 hover:bg-pink-500/10",
+  x: "hover:text-white hover:border-white/30 hover:bg-white/10",
+  facebook: "hover:text-blue-400 hover:border-blue-500/40 hover:bg-blue-500/10",
+  linkedin: "hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10",
+  youtube: "hover:text-red-400 hover:border-red-500/40 hover:bg-red-500/10",
+  github: "hover:text-white hover:border-white/30 hover:bg-white/10",
+};
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -62,17 +72,20 @@ export function Footer() {
               {COMPANY_INFO.contact.address.locality}, {COMPANY_INFO.contact.address.region}, {COMPANY_INFO.contact.address.countryName}
             </p>
             {getActiveSocialProfiles().length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-2" aria-label="Social Media">
                 {getActiveSocialProfiles().map((profile) => (
                   <a
                     key={profile.key}
                     href={profile.url}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-xs text-slate-300 hover:text-white transition-colors"
+                    aria-label={`Follow BRAYON Technologies on ${profile.label}`}
+                    title={profile.label}
+                    className={`w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.1] text-slate-300 flex items-center justify-center transition-colors ${
+                      SOCIAL_HOVER_STYLES[profile.key] || "hover:text-white hover:border-white/25"
+                    }`}
                   >
-                    <span>{profile.label}</span>
-                    <ExternalLink className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                    <SocialBrandIcon network={profile.key} className="w-4 h-4" />
                   </a>
                 ))}
               </div>

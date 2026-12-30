@@ -49,10 +49,16 @@ export const COMPANY_INFO = {
   social: {
     github: 'https://github.com/bajrangiyadav',
     githubRepo: 'https://github.com/bajrangiyadav/brayon-technologies',
+    instagram:
+      (process.env.NEXT_PUBLIC_INSTAGRAM_URL || '').trim() ||
+      'https://www.instagram.com/brayontechnologies/',
+    x:
+      (process.env.NEXT_PUBLIC_X_URL || '').trim() ||
+      'https://x.com/brayontechnolog',
+    facebook:
+      (process.env.NEXT_PUBLIC_FACEBOOK_URL || '').trim() ||
+      'https://www.facebook.com/brayontechnologies',
     linkedin: (process.env.NEXT_PUBLIC_LINKEDIN_URL || '').trim(),
-    instagram: (process.env.NEXT_PUBLIC_INSTAGRAM_URL || '').trim(),
-    x: (process.env.NEXT_PUBLIC_X_URL || '').trim(),
-    facebook: (process.env.NEXT_PUBLIC_FACEBOOK_URL || '').trim(),
     youtube: (process.env.NEXT_PUBLIC_YOUTUBE_URL || '').trim(),
   },
   assets: {
@@ -65,12 +71,12 @@ export const COMPANY_INFO = {
 /** Returns only verified, non-empty social profile URLs for sameAs & footer links. */
 export function getActiveSocialProfiles(): { label: string; url: string; key: string }[] {
   const candidates = [
-    { key: 'github', label: 'GitHub', url: COMPANY_INFO.social.github },
-    { key: 'linkedin', label: 'LinkedIn', url: COMPANY_INFO.social.linkedin },
     { key: 'instagram', label: 'Instagram', url: COMPANY_INFO.social.instagram },
-    { key: 'x', label: 'X (Twitter)', url: COMPANY_INFO.social.x },
+    { key: 'x', label: 'X', url: COMPANY_INFO.social.x },
     { key: 'facebook', label: 'Facebook', url: COMPANY_INFO.social.facebook },
+    { key: 'linkedin', label: 'LinkedIn', url: COMPANY_INFO.social.linkedin },
     { key: 'youtube', label: 'YouTube', url: COMPANY_INFO.social.youtube },
+    { key: 'github', label: 'GitHub', url: COMPANY_INFO.social.github },
   ];
   return candidates.filter((item) => /^https?:\/\//i.test(item.url));
 }
