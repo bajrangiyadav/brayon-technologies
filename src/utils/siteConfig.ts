@@ -61,7 +61,9 @@ export const COMPANY_INFO = {
     linkedin:
       (process.env.NEXT_PUBLIC_LINKEDIN_URL || '').trim() ||
       'https://www.linkedin.com/in/brayon-technologies-584597459/',
-    youtube: (process.env.NEXT_PUBLIC_YOUTUBE_URL || '').trim(),
+    youtube:
+      (process.env.NEXT_PUBLIC_YOUTUBE_URL || '').trim() ||
+      'https://www.youtube.com/@BrayonTechnologies',
   },
   assets: {
     logo: `${SITE_URL}/brayon-icon-square.png`,
