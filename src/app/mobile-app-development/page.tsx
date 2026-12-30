@@ -42,9 +42,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-logo-showcase.png",
+        url: "/brayon-og-image.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Cross-Platform Mobile App Development Services",
       },
     ],
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mobile App Development Company India | BRAYON Technologies",
     description: "Cross-platform iOS and Android mobile app development.",
-    images: ["/brayon-logo-showcase.png"],
+    images: ["/brayon-og-image.jpg"],
   },
 };
 

@@ -42,9 +42,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-logo-showcase.png",
+        url: "/brayon-og-image.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Enterprise Laravel Development Services",
       },
     ],
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     title: "Laravel Development Company in Mumbai & India | BRAYON Technologies",
     description:
       "Enterprise Laravel web applications, REST APIs, and database engineering.",
-    images: ["/brayon-logo-showcase.png"],
+    images: ["/brayon-og-image.jpg"],
   },
 };
 

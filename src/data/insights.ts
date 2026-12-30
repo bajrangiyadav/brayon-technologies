@@ -116,7 +116,7 @@ Artificial intelligence is not an autonomous replacement for disciplined systems
     authorRole: "Founder & Technology Lead",
     publishedAt: "September 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: true,
     published: true,
     seo: {
@@ -177,7 +177,7 @@ Explore our dedicated [E-Commerce Website Development Services](/ecommerce-devel
     authorRole: "Founder & Technology Lead",
     publishedAt: "August 2026",
     readingTime: 5,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -231,7 +231,7 @@ Discover how our [Custom Software Development Services](/custom-software-develop
     authorRole: "Founder & Technology Lead",
     publishedAt: "August 2026",
     readingTime: 5,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -284,7 +284,7 @@ Architecture is not about adopting the most complex system—it is about choosin
     authorRole: "Founder & Technology Lead",
     publishedAt: "July 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -339,7 +339,7 @@ Deploying software updates should be routine, not stressful. Automated continuou
     authorRole: "Founder & Technology Lead",
     publishedAt: "July 2026",
     readingTime: 5,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -421,7 +421,7 @@ If you are evaluating software partners for your next web application, CRM, or p
     authorRole: "Founder & Technology Lead",
     publishedAt: "October 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: true,
     published: true,
     seo: {
@@ -505,7 +505,7 @@ Review our [CRM & ERP Development Services](/crm-erp-development) or [schedule a
     authorRole: "Founder & Technology Lead",
     publishedAt: "October 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -590,7 +590,7 @@ Explore our [E-Commerce Development Services](/ecommerce-development) to inspect
     authorRole: "Founder & Technology Lead",
     publishedAt: "October 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -681,7 +681,7 @@ Learn more about how our [Custom Software Engineering Services](/custom-software
     authorRole: "Founder & Technology Lead",
     publishedAt: "October 2026",
     readingTime: 5,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -765,7 +765,7 @@ Explore our [Laravel Development Services](/laravel-development) or [reach out t
     authorRole: "Founder & Technology Lead",
     publishedAt: "October 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {
@@ -852,7 +852,7 @@ Discover our full [E-Commerce Development Capabilities](/ecommerce-development) 
     authorRole: "Founder & Technology Lead",
     publishedAt: "October 2026",
     readingTime: 6,
-    featuredImage: "/brayon-logo-showcase.png",
+    featuredImage: "/brayon-og-image.jpg",
     featured: false,
     published: true,
     seo: {

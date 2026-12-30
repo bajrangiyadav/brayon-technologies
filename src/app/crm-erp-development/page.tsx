@@ -42,9 +42,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-logo-showcase.png",
+        url: "/brayon-og-image.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Custom CRM and ERP Software Development",
       },
     ],
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     title: "Custom CRM & ERP Software Development Company India | BRAYON Technologies",
     description:
       "Custom CRM and ERP software engineered for growing enterprises.",
-    images: ["/brayon-logo-showcase.png"],
+    images: ["/brayon-og-image.jpg"],
   },
 };
 

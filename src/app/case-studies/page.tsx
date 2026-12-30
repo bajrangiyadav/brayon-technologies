@@ -22,9 +22,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-logo-showcase.png",
+        url: "/brayon-og-image.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "BRAYON Technologies - Case Studies",
       },
     ],
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Case Studies & Production Work",
     description: "Real projects. Real engineering. Scalable platforms delivered for real operations.",
-    images: ["/brayon-logo-showcase.png"],
+    images: ["/brayon-og-image.jpg"],
   },
 };
 

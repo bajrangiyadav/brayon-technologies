@@ -52,7 +52,7 @@ export const COMPANY_INFO = {
   },
   assets: {
     logo: `${SITE_URL}/brayon-icon-square.png`,
-    ogImage: `${SITE_URL}/brayon-logo-showcase.png`,
+    ogImage: `${SITE_URL}/brayon-og-image.jpg`,
     favicon: `${SITE_URL}/favicon.ico`,
   },
 };

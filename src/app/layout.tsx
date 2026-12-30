@@ -90,10 +90,11 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-logo-showcase.png",
-        width: 1024,
-        height: 512,
-        alt: "BRAYON Technologies - Technology. Innovation. Beyond.",
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "BRAYON Technologies - Building Digital Experiences That Move Businesses Forward",
       },
     ],
   },
@@ -102,7 +103,7 @@ export const metadata: Metadata = {
     title: "BRAYON Technologies | Enterprise Software & Cloud Engineering",
     description:
       "We build practical websites, e-commerce platforms, CRM/ERP software, and mobile apps tailored to your business.",
-    images: ["/brayon-logo-showcase.png"],
+    images: ["/brayon-og-image.jpg"],
   },
   robots: {
     index: true,
@@ -137,7 +138,7 @@ export default function RootLayout({
     legalName: COMPANY_INFO.legalName,
     url: SITE_URL,
     logo: `${SITE_URL}/brayon-icon-square.png`,
-    image: `${SITE_URL}/brayon-logo-showcase.png`,
+    image: `${SITE_URL}/brayon-og-image.jpg`,
     description: COMPANY_INFO.description,
     slogan: COMPANY_INFO.slogan,
     sameAs: [

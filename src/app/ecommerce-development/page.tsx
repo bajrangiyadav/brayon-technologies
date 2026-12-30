@@ -42,9 +42,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-logo-showcase.png",
+        url: "/brayon-og-image.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "High-Conversion E-Commerce Platform Development",
       },
     ],
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     title: "E-Commerce Website & Platform Development Company India | BRAYON Technologies",
     description:
       "Custom e-commerce platforms engineered for speed, conversions, and scale.",
-    images: ["/brayon-logo-showcase.png"],
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
