@@ -78,11 +78,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-og-image.jpg",
+        url: "/brayon-og-square.png",
+        width: 800,
+        height: 800,
+        type: "image/png",
+        alt: "BRAYON Technologies - IT Services & Software Development",
+      },
+      {
+        url: "/brayon-og-image.png",
         width: 1200,
         height: 630,
-        type: "image/jpeg",
-        alt: "BRAYON Technologies - Building Digital Experiences That Move Businesses Forward",
+        type: "image/png",
+        alt: "BRAYON Technologies - IT Services & Software Development",
       },
     ],
   },
@@ -91,7 +98,7 @@ export const metadata: Metadata = {
     title: "BRAYON Technologies | IT Services & Software Development",
     description:
       "Practical websites, e-commerce platforms, CRM/ERP software, and mobile apps tailored to your business.",
-    images: ["/brayon-og-image.jpg"],
+    images: ["/brayon-og-image.png"],
   },
   robots: {
     index: true,

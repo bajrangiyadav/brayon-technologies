@@ -41,10 +41,17 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brayon-og-image.jpg",
+        url: "/brayon-og-square.png",
+        width: 800,
+        height: 800,
+        type: "image/png",
+        alt: "BRAYON Technologies - IT Services & Software Development",
+      },
+      {
+        url: "/brayon-og-image.png",
         width: 1200,
         height: 630,
-        type: "image/jpeg",
+        type: "image/png",
         alt: "BRAYON Technologies - IT Services & Software Development",
       },
     ],
@@ -54,7 +61,7 @@ export const metadata: Metadata = {
     title: "BRAYON Technologies | IT Services & Software, Mumbai",
     description:
       "Practical websites, e-commerce stores, CRM/ERP software, and mobile apps built for growing businesses.",
-    images: ["/brayon-og-image.jpg"],
+    images: ["/brayon-og-image.png"],
   },
 };
 
