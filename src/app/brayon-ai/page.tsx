@@ -33,6 +33,16 @@ export const metadata: Metadata = {
       "Simple, practical automation connected to your existing business tools.",
     url: `${SITE_URL}/brayon-ai`,
     siteName: COMPANY_INFO.name,
+    type: "website",
+    images: [
+      {
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "BRAYON Technologies AI & Workflow Automation",
+      },
+    ],
   },
 };
 

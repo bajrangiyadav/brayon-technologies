@@ -66,9 +66,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "website",
       images: [
         {
-          url: "/brayon-logo-showcase.png",
+          url: "/brayon-og-image.jpg",
           width: 1200,
           height: 630,
+          type: "image/jpeg",
           alt: `${service.title} - BRAYON Technologies`,
         },
       ],
@@ -77,7 +78,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: service.seoTitle,
       description: service.seoDescription,
-      images: ["/brayon-logo-showcase.png"],
+      images: ["/brayon-og-image.jpg"],
     },
   };
 }

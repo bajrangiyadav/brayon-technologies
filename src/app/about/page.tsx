@@ -25,6 +25,16 @@ export const metadata: Metadata = {
       "Direct senior leadership, clear communication, and practical software built around your business.",
     url: `${SITE_URL}/about`,
     siteName: COMPANY_INFO.name,
+    type: "website",
+    images: [
+      {
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "About BRAYON Technologies",
+      },
+    ],
   },
 };
 

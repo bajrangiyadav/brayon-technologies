@@ -62,6 +62,15 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/services`,
     siteName: COMPANY_INFO.name,
     type: "website",
+    images: [
+      {
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "BRAYON Technologies IT Services",
+      },
+    ],
   },
 };
 

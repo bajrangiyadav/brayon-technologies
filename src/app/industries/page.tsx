@@ -29,6 +29,16 @@ export const metadata: Metadata = {
       "9 dedicated industry solution pages covering business challenges, recommended systems, real use cases, and relevant services.",
     url: `${SITE_URL}/industries`,
     siteName: COMPANY_INFO.name,
+    type: "website",
+    images: [
+      {
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Industries Served by BRAYON Technologies",
+      },
+    ],
   },
 };
 

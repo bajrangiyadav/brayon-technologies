@@ -49,9 +49,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       tags: insight.tags,
       images: [
         {
-          url: '/brayon-logo-showcase.png',
+          url: '/brayon-og-image.jpg',
           width: 1200,
           height: 630,
+          type: 'image/jpeg',
           alt: insight.title,
         },
       ],
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: insight.title,
       description: insight.excerpt,
-      images: ['/brayon-logo-showcase.png'],
+      images: ['/brayon-og-image.jpg'],
     },
   };
 }

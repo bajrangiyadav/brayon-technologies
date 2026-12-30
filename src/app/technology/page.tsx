@@ -28,6 +28,16 @@ export const metadata: Metadata = {
       "Proven, well-supported technologies chosen to match each project's requirements.",
     url: `${SITE_URL}/technology`,
     siteName: COMPANY_INFO.name,
+    type: "website",
+    images: [
+      {
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "BRAYON Technologies Technology Stack",
+      },
+    ],
   },
 };
 

@@ -20,12 +20,22 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/contact`,
     siteName: COMPANY_INFO.name,
     type: "website",
+    images: [
+      {
+        url: "/brayon-og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Contact BRAYON Technologies",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact BRAYON Technologies",
     description:
       "Direct engineering consultation with Founder Bajrangi Yadav. Typical response within 3 business hours.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 

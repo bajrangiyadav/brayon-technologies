@@ -56,6 +56,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE_URL}/industries/${industry.slug}`,
       siteName: COMPANY_INFO.name,
       type: "website",
+      images: [
+        {
+          url: "/brayon-og-image.jpg",
+          width: 1200,
+          height: 630,
+          type: "image/jpeg",
+          alt: `${industry.name} Software Solutions - BRAYON Technologies`,
+        },
+      ],
     },
   };
 }
