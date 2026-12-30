@@ -40,16 +40,32 @@ const consoleProvider: AnalyticsProvider = {
 const ga4Provider: AnalyticsProvider = {
   name: 'GA4Provider',
   trackEvent: (eventName: string, properties?: AnalyticsProperties) => {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-    window.gtag('event', eventName, properties || {});
+    if (typeof window === 'undefined') return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, properties || {});
+    }
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: eventName, ...(properties || {}) });
+    }
   },
   trackPageView: (path: string, title?: string) => {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-    window.gtag('event', 'page_view', {
-      page_path: path,
-      page_title: title || (typeof document !== 'undefined' ? document.title : ''),
-      page_location: window.location.href,
-    });
+    if (typeof window === 'undefined') return;
+    const pageTitle = title || (typeof document !== 'undefined' ? document.title : '');
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: path,
+        page_title: pageTitle,
+        page_location: window.location.href,
+      });
+    }
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({
+        event: 'page_view',
+        page_path: path,
+        page_title: pageTitle,
+        page_location: window.location.href,
+      });
+    }
   },
 };
 
