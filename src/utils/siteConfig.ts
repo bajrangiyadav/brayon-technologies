@@ -58,7 +58,9 @@ export const COMPANY_INFO = {
     facebook:
       (process.env.NEXT_PUBLIC_FACEBOOK_URL || '').trim() ||
       'https://www.facebook.com/brayontechnologies',
-    linkedin: (process.env.NEXT_PUBLIC_LINKEDIN_URL || '').trim(),
+    linkedin:
+      (process.env.NEXT_PUBLIC_LINKEDIN_URL || '').trim() ||
+      'https://www.linkedin.com/in/brayon-technologies-584597459/',
     youtube: (process.env.NEXT_PUBLIC_YOUTUBE_URL || '').trim(),
   },
   assets: {
