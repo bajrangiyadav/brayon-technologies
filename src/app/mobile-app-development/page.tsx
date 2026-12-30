@@ -27,11 +27,11 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Mobile App Development Company India | iOS & Android",
+  title: "Mobile App Development Company in India | iOS & Android",
   description:
-    "Cross-platform mobile app development company in India. We build high-performance React Native iOS & Android applications for field operations, customer booking, and commerce with 100% IP ownership.",
+    "Cross-platform mobile app development company in India building React Native iOS & Android apps for field staff, booking, and commerce with offline sync and 100% code ownership.",
   alternates: {
-    canonical: "/mobile-app-development",
+    canonical: `${SITE_URL}/mobile-app-development`,
   },
   openGraph: {
     title: "Mobile App Development Company India | iOS & Android | BRAYON Technologies",
@@ -127,13 +127,10 @@ export default function MobileAppDevelopmentPage() {
     name: "Mobile App Development Services",
     serviceType: "Mobile Development",
     provider: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
-      telephone: COMPANY_INFO.contact.phone,
-      email: COMPANY_INFO.contact.email,
+      "@id": `${SITE_URL}/#organization`,
     },
     areaServed: [
+      { "@type": "City", name: "Mumbai" },
       { "@type": "Country", name: "India" },
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
@@ -142,31 +139,6 @@ export default function MobileAppDevelopmentPage() {
     description:
       "Cross-platform mobile app development company in India engineering native-performance React Native iOS and Android apps with 100% code ownership.",
     url: `${SITE_URL}/mobile-app-development`,
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: `${SITE_URL}/services`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Mobile App Development",
-        item: `${SITE_URL}/mobile-app-development`,
-      },
-    ],
   };
 
   const faqSchema = {
@@ -187,10 +159,6 @@ export default function MobileAppDevelopmentPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
@@ -381,13 +349,45 @@ export default function MobileAppDevelopmentPage() {
                   key={faq.question}
                   className="p-6 rounded-2xl bg-[#090e1b] border border-white/[0.08]"
                 >
-                  <h4 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
                     <HelpCircle className="w-4 h-4 text-blue-400 shrink-0" />
                     <span>{faq.question}</span>
-                  </h4>
+                  </h3>
                   <p className="text-sm text-slate-300 leading-relaxed pl-6">{faq.answer}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="max-w-3xl mx-auto mt-10 pt-6 border-t border-white/[0.08]">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                Related Services &amp; Solutions
+              </p>
+              <div className="flex flex-wrap gap-2.5 text-xs font-mono">
+                <Link
+                  href="/services/mobile-app-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Mobile Engineering Specs →
+                </Link>
+                <Link
+                  href="/services/api-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Backend API Development →
+                </Link>
+                <Link
+                  href="/industries/logistics"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Logistics &amp; Fleet Apps →
+                </Link>
+                <Link
+                  href="/engagement-models"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Engagement Models →
+                </Link>
+              </div>
             </div>
           </Container>
         </Section>

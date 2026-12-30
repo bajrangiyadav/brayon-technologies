@@ -28,6 +28,7 @@ export const metadata: Metadata = {
       "Proven, well-supported technologies chosen to match each project's requirements.",
     url: `${SITE_URL}/technology`,
     siteName: COMPANY_INFO.name,
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -38,6 +39,13 @@ export const metadata: Metadata = {
         alt: "BRAYON Technologies Technology Stack",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Technology Stack | BRAYON Technologies",
+    description:
+      "Next.js, React, TypeScript, Laravel, Node.js, PostgreSQL, MySQL, Redis, Flutter, React Native, AWS, and Docker.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
@@ -58,8 +66,25 @@ export default function TechnologyPage() {
   const getProjectUsageCount = (techId: string) =>
     caseStudies.filter((cs) => cs.technologies.includes(techId)).length;
 
+  const techListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "BRAYON Technologies Stack",
+    url: `${SITE_URL}/technology`,
+    itemListElement: technologies.map((tech, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: tech.name,
+      description: tech.description,
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(techListSchema) }}
+      />
       <Navbar />
 
       <main className="flex-grow pt-28">

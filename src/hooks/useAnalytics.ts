@@ -30,6 +30,10 @@ export function useAnalytics() {
     analytics.trackCTA(ctaName, location, targetUrl);
   }, []);
 
+  const trackWhatsAppClick = useCallback((location: string, targetUrl?: string) => {
+    analytics.trackWhatsAppClick(location, targetUrl);
+  }, []);
+
   const trackCaseStudyView = useCallback((slug: string, clientName?: string, industry?: string) => {
     analytics.trackCaseStudyView(slug, clientName, industry);
   }, []);
@@ -45,6 +49,7 @@ export function useAnalytics() {
   return {
     trackEvent,
     trackCTA,
+    trackWhatsAppClick,
     trackCaseStudyView,
     trackInsightView,
     trackLeadSubmit,

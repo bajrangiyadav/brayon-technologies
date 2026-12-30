@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Explore real-world software engineering case studies delivered by BRAYON Technologies, including Jay Balaji Computer Education (JBCE), Mumbai Hindi Vidyapeeth (MHVP), SafeGrowTrade, and Ashapura Dry Fruits.",
   alternates: {
-    canonical: "/case-studies",
+    canonical: `${SITE_URL}/case-studies`,
   },
   openGraph: {
     title: "Case Studies & Production Work",

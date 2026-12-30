@@ -6,14 +6,30 @@ import Container from "@/components/common/Container";
 import Section from "@/components/common/Section";
 import Eyebrow from "@/components/common/Eyebrow";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
-import { COMPANY_INFO } from "@/utils/siteConfig";
-
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy, confidentiality practices, and data governance at BRAYON Technologies.",
+  description:
+    "Privacy Policy, confidentiality practices, NDA protections, and data governance at BRAYON Technologies.",
   alternates: {
-    canonical: "/privacy",
+    canonical: `${SITE_URL}/privacy`,
+  },
+  openGraph: {
+    title: "Privacy Policy | BRAYON Technologies",
+    description:
+      "Privacy Policy, confidentiality practices, and data governance at BRAYON Technologies.",
+    url: `${SITE_URL}/privacy`,
+    siteName: COMPANY_INFO.name,
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/brayon-og-image.jpg", width: 1200, height: 630, alt: "BRAYON Technologies Privacy Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | BRAYON Technologies",
+    description: "Confidentiality, NDA, and data governance practices at BRAYON Technologies.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
@@ -27,17 +43,17 @@ export default function PrivacyPage() {
           <Container>
             <div className="max-w-3xl mx-auto space-y-8">
               <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
-              <Eyebrow>LEGAL & DATA GOVERNANCE</Eyebrow>
+              <Eyebrow>LEGAL &amp; DATA GOVERNANCE</Eyebrow>
               <h1 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
                 Privacy Policy
               </h1>
-              <p className="text-xs font-mono text-slate-500">Last updated: October 2026</p>
+              <p className="text-xs font-mono text-slate-500">Last updated: December 2026</p>
 
               <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
                 <section className="space-y-2">
                   <h2 className="text-base font-semibold text-white">1. Information We Collect</h2>
                   <p>
-                    BRAYON Technologies collects information you provide directly through our project inquiry forms, technical consultation requests, or direct correspondence (such as name, company name, email address, phone number, and project specifications).
+                    BRAYON Technologies collects information you provide directly through our project inquiry forms, technical consultation requests, or direct correspondence (such as name, company name, email address, phone/WhatsApp number, and project specifications).
                   </p>
                 </section>
 
@@ -49,19 +65,27 @@ export default function PrivacyPage() {
                 </section>
 
                 <section className="space-y-2">
-                  <h2 className="text-base font-semibold text-white">3. Intellectual Property & Confidentiality</h2>
+                  <h2 className="text-base font-semibold text-white">3. Intellectual Property &amp; Confidentiality</h2>
                   <p>
                     All project documentation, proprietary source code, database architectures, and technical specifications shared with BRAYON Technologies are protected under strict Non-Disclosure Agreements (NDAs).
                   </p>
                 </section>
 
                 <section className="space-y-2">
-                  <h2 className="text-base font-semibold text-white">4. Contact</h2>
+                  <h2 className="text-base font-semibold text-white">4. Data Security Standards</h2>
                   <p>
-                    For inquiries regarding data protection and confidentiality practices, contact our team at{" "}
+                    We protect inquiry submissions and client correspondence using encrypted HTTPS/TLS transport, access-restricted administrative dashboards, and strict handling policies limiting project data to senior engineering leads.
+                  </p>
+                </section>
+
+                <section className="space-y-2">
+                  <h2 className="text-base font-semibold text-white">5. Contact</h2>
+                  <p>
+                    For inquiries regarding data protection, removal requests, or confidentiality practices, contact our team at{" "}
                     <a href={`mailto:${COMPANY_INFO.contact.email}`} className="text-blue-400 hover:underline">
                       {COMPANY_INFO.contact.email}
-                    </a>.
+                    </a>{" "}
+                    (Mumbai, Maharashtra, India).
                   </p>
                 </section>
               </div>

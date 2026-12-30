@@ -96,43 +96,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   );
   const deliveryMeta = getDeliveryModelMeta(service.deliveryModel);
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: `${SITE_URL}/services`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: service.shortTitle,
-        item: `${SITE_URL}/services/${service.slug}`,
-      },
-    ],
-  };
-
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
     serviceType: service.shortTitle,
     description: service.seoDescription,
+    url: `${SITE_URL}/services/${service.slug}`,
     provider: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
+      "@id": `${SITE_URL}/#organization`,
     },
-    areaServed: ["India", "United States", "United Kingdom", "International"],
+    areaServed: [
+      { "@type": "City", name: "Mumbai" },
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: service.title,
@@ -161,10 +140,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}

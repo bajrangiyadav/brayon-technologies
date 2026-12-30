@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Clock,
@@ -21,6 +20,7 @@ import Container from "@/components/common/Container";
 import Section from "@/components/common/Section";
 import Eyebrow from "@/components/common/Eyebrow";
 import Button from "@/components/common/Button";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { industries, getIndustryBySlug } from "@/data/industries";
 import { caseStudies } from "@/data/caseStudies";
@@ -66,6 +66,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${industry.name} Software Solutions | ${COMPANY_INFO.name}`,
+      description: industry.description,
+      images: ["/brayon-og-image.jpg"],
+    },
   };
 }
 
@@ -87,20 +93,37 @@ export default async function IndustryDetailPage({ params }: Props) {
     .filter((i) => i.primarySector && i.slug !== industry.slug)
     .slice(0, 8);
 
-  const breadcrumbSchema = {
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Industries", item: `${SITE_URL}/industries` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: industry.name,
-        item: `${SITE_URL}/industries/${industry.slug}`,
-      },
+    "@type": "Service",
+    name: `${industry.name} Software Solutions`,
+    serviceType: `${industry.name} Software Development`,
+    description: industry.description,
+    url: `${SITE_URL}/industries/${industry.slug}`,
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    areaServed: [
+      { "@type": "City", name: "Mumbai" },
+      { "@type": "Country", name: "India" },
     ],
   };
+
+  const faqSchema =
+    industry.faqs && industry.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: industry.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
 
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=${encodeURIComponent(
     `Hi Bajrangi, I would like to discuss a custom software solution for the ${industry.name} industry.`
@@ -110,8 +133,14 @@ export default async function IndustryDetailPage({ params }: Props) {
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <Navbar />
 
       <main className="flex-grow pt-28">
@@ -119,13 +148,14 @@ export default async function IndustryDetailPage({ params }: Props) {
         <section className="py-14 md:py-20 border-b border-white/[0.08] bg-gradient-to-b from-[#0b1328] via-[#070a12] to-[#070a12] relative overflow-hidden">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
           <Container className="relative z-10">
-            <Link
-              href="/industries"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-blue-400 transition-colors mb-6"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Industry Solutions</span>
-            </Link>
+            <div className="mb-6">
+              <Breadcrumbs
+                items={[
+                  { label: "Industries", href: "/industries" },
+                  { label: industry.name },
+                ]}
+              />
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-8 space-y-5">

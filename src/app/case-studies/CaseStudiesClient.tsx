@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, Suspense, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Container from "@/components/common/Container";
 import Section from "@/components/common/Section";
 import Eyebrow from "@/components/common/Eyebrow";
@@ -16,6 +17,15 @@ interface CaseStudiesClientProps {
   initialCaseStudies: CaseStudy[];
 }
 
+function TechQuerySync({ onTechParam }: { onTechParam: (tech: string) => void }) {
+  const searchParams = useSearchParams();
+  const tech = searchParams.get("tech");
+  useEffect(() => {
+    if (tech) onTechParam(tech);
+  }, [tech, onTechParam]);
+  return null;
+}
+
 export function CaseStudiesClient({ initialCaseStudies }: CaseStudiesClientProps) {
   const [filters, setFilters] = useState({
     search: "",
@@ -23,6 +33,10 @@ export function CaseStudiesClient({ initialCaseStudies }: CaseStudiesClientProps
     technology: "All",
     industry: "All",
   });
+
+  const handleTechParam = React.useCallback((tech: string) => {
+    setFilters((prev) => (prev.technology === tech ? prev : { ...prev, technology: tech }));
+  }, []);
 
   const availableCategories = [
     "E-commerce",
@@ -75,6 +89,9 @@ export function CaseStudiesClient({ initialCaseStudies }: CaseStudiesClientProps
 
   return (
     <main className="flex-grow pt-28">
+      <Suspense fallback={null}>
+        <TechQuerySync onTechParam={handleTechParam} />
+      </Suspense>
       {/* Header Hero */}
       <section className="py-16 md:py-24 border-b border-white/[0.08] relative">
         <Container>

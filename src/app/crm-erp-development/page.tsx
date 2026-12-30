@@ -27,11 +27,11 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom CRM & ERP Software Development Company India",
+  title: "Custom CRM & ERP Software Development Company in India",
   description:
-    "Custom CRM and ERP software development in India. Eliminate spreadsheets with centralized multi-branch operational platforms, inventory tracking, role-based security, and automated GST billing.",
+    "Mumbai-based custom CRM and ERP software development company. Replace spreadsheets with multi-branch portals, inventory control, RBAC security, and automated GST billing.",
   alternates: {
-    canonical: "/crm-erp-development",
+    canonical: `${SITE_URL}/crm-erp-development`,
   },
   openGraph: {
     title: "Custom CRM & ERP Software Development Company India | BRAYON Technologies",
@@ -128,13 +128,10 @@ export default function CrmErpDevelopmentPage() {
     name: "Custom CRM & ERP Software Development",
     serviceType: "Enterprise Software",
     provider: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
-      telephone: COMPANY_INFO.contact.phone,
-      email: COMPANY_INFO.contact.email,
+      "@id": `${SITE_URL}/#organization`,
     },
     areaServed: [
+      { "@type": "City", name: "Mumbai" },
       { "@type": "Country", name: "India" },
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
@@ -143,31 +140,6 @@ export default function CrmErpDevelopmentPage() {
     description:
       "Custom CRM and ERP software development company in India engineering multi-branch business management platforms, inventory control, and automated GST billing with 100% code ownership.",
     url: `${SITE_URL}/crm-erp-development`,
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: `${SITE_URL}/services`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "CRM & ERP Development",
-        item: `${SITE_URL}/crm-erp-development`,
-      },
-    ],
   };
 
   const faqSchema = {
@@ -188,10 +160,6 @@ export default function CrmErpDevelopmentPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
@@ -391,13 +359,45 @@ export default function CrmErpDevelopmentPage() {
                   key={faq.question}
                   className="p-6 rounded-2xl bg-[#090e1b] border border-white/[0.08]"
                 >
-                  <h4 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
                     <HelpCircle className="w-4 h-4 text-blue-400 shrink-0" />
                     <span>{faq.question}</span>
-                  </h4>
+                  </h3>
                   <p className="text-sm text-slate-300 leading-relaxed pl-6">{faq.answer}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="max-w-3xl mx-auto mt-10 pt-6 border-t border-white/[0.08]">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                Related Guides &amp; Services
+              </p>
+              <div className="flex flex-wrap gap-2.5 text-xs font-mono">
+                <Link
+                  href="/insights/custom-crm-vs-ready-made-crm-for-growing-businesses"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Custom CRM vs SaaS CRM →
+                </Link>
+                <Link
+                  href="/services/crm-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  CRM Service Details →
+                </Link>
+                <Link
+                  href="/services/erp-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  ERP Service Details →
+                </Link>
+                <Link
+                  href="/industries/manufacturing"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Manufacturing Solutions →
+                </Link>
+              </div>
             </div>
           </Container>
         </Section>

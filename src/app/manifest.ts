@@ -2,15 +2,27 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "BRAYON Technologies | Enterprise Software & Cloud Engineering",
+    name: "BRAYON Technologies | IT Services & Software Development",
     short_name: "BRAYON Tech",
     description:
-      "Enterprise software development, modern web applications, high-performance cloud systems, and custom business automation.",
+      "IT services, custom websites, e-commerce platforms, CRM/ERP systems, mobile apps, and automation.",
     start_url: "/",
     display: "standalone",
-    background_color: "#070B19",
-    theme_color: "#0066FF",
+    background_color: "#070a12",
+    theme_color: "#070a12",
     icons: [
+      {
+        src: "/brayon-icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/brayon-icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
       {
         src: "/brayon-icon-square.png",
         sizes: "256x256",

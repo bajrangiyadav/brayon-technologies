@@ -5,13 +5,29 @@ import Footer from "@/components/layout/Footer";
 import Container from "@/components/common/Container";
 import Section from "@/components/common/Section";
 import Eyebrow from "@/components/common/Eyebrow";
-import { COMPANY_INFO } from "@/utils/siteConfig";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
+import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "Cookie Policy and analytics tracking transparency at BRAYON Technologies.",
   alternates: {
-    canonical: "/cookies",
+    canonical: `${SITE_URL}/cookies`,
+  },
+  openGraph: {
+    title: "Cookie Policy | BRAYON Technologies",
+    description: "Essential cookies and privacy-conscious analytics practices at BRAYON Technologies.",
+    url: `${SITE_URL}/cookies`,
+    siteName: COMPANY_INFO.name,
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/brayon-og-image.jpg", width: 1200, height: 630, alt: "BRAYON Technologies Cookie Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cookie Policy | BRAYON Technologies",
+    description: "Cookie Policy and analytics transparency at BRAYON Technologies.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
@@ -24,11 +40,12 @@ export default function CookiePage() {
         <Section spacing="lg">
           <Container>
             <div className="max-w-3xl mx-auto space-y-8">
+              <Breadcrumbs items={[{ label: "Cookie Policy" }]} />
               <Eyebrow>DATA PRIVACY</Eyebrow>
               <h1 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
                 Cookie Policy
               </h1>
-              <p className="text-xs font-mono text-slate-500">Last updated: September 2026</p>
+              <p className="text-xs font-mono text-slate-500">Last updated: December 2026</p>
 
               <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
                 <section className="space-y-2">
@@ -48,7 +65,7 @@ export default function CookiePage() {
                 <section className="space-y-2">
                   <h2 className="text-base font-semibold text-white">3. Third-Party Tracking</h2>
                   <p>
-                    We do not deploy invasive third-party cross-site tracking pixels or commercial ad retargeting networks.
+                    We do not deploy invasive cross-site advertising pixels or sell behavioral profiles to ad networks. Anonymized site performance and inquiry-conversion metrics help us improve page quality.
                   </p>
                 </section>
 

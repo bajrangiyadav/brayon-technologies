@@ -1,9 +1,10 @@
 /**
  * Centralized Analytics Service
- * 
+ *
  * Safe, provider-agnostic, fault-tolerant analytics dispatcher.
  * Guarantees zero UI impact: all calls are safely isolated with try/catch boundaries.
  * Enforces NO PII policy: only anonymous categorical metadata is forwarded.
+ * Automatically forwards events to GA4 (window.gtag) when NEXT_PUBLIC_GA_MEASUREMENT_ID is configured.
  */
 
 import {
@@ -15,7 +16,13 @@ import {
   LeadSubmitProperties,
 } from './types';
 
-// Default Console Provider for development inspection
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
 const consoleProvider: AnalyticsProvider = {
   name: 'ConsoleProvider',
   trackEvent: (eventName: string, properties?: AnalyticsProperties) => {
@@ -30,8 +37,24 @@ const consoleProvider: AnalyticsProvider = {
   },
 };
 
+const ga4Provider: AnalyticsProvider = {
+  name: 'GA4Provider',
+  trackEvent: (eventName: string, properties?: AnalyticsProperties) => {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    window.gtag('event', eventName, properties || {});
+  },
+  trackPageView: (path: string, title?: string) => {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'page_view', {
+      page_path: path,
+      page_title: title || (typeof document !== 'undefined' ? document.title : ''),
+      page_location: window.location.href,
+    });
+  },
+};
+
 class AnalyticsManager {
-  private providers: AnalyticsProvider[] = [consoleProvider];
+  private providers: AnalyticsProvider[] = [consoleProvider, ga4Provider];
   private isInitialized = false;
 
   public init(): void {
@@ -69,7 +92,6 @@ class AnalyticsManager {
       try {
         provider.trackEvent(eventName, properties);
       } catch (err) {
-        // Analytics failure must NEVER throw or block UX
         if (process.env.NODE_ENV === 'development') {
           console.warn(`[Analytics] Error dispatching event "${eventName}" on "${provider.name}":`, err);
         }
@@ -104,6 +126,14 @@ class AnalyticsManager {
     this.track('cta_click', props);
   }
 
+  public trackWhatsAppClick(location: string, targetUrl?: string): void {
+    this.track('whatsapp_click', {
+      location,
+      target_url: targetUrl,
+    });
+    this.trackCTA('WhatsApp Chat', location, targetUrl);
+  }
+
   public trackCaseStudyView(slug: string, clientName?: string, industry?: string): void {
     const props: CaseStudyViewProperties = {
       slug,
@@ -129,6 +159,12 @@ class AnalyticsManager {
       hasTimeline,
     };
     this.track('lead_submission_success', props);
+    // Standard GA4 recommended event for lead conversion tracking
+    this.track('generate_lead', {
+      project_type: projectType,
+      budget_tier: budgetTier,
+      has_timeline: hasTimeline,
+    });
   }
 }
 

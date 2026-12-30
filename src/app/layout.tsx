@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -8,15 +9,22 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
+const rawGaId = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "").trim();
+const GA_MEASUREMENT_ID = /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : "";
+
+const rawGscToken = (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "").trim();
+
 export const viewport: Viewport = {
-  themeColor: "#070B19",
+  themeColor: "#070a12",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -25,68 +33,48 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "BRAYON Technologies | IT Services, Custom Software, Web & Cloud Engineering",
+    default: "BRAYON Technologies | IT Services Company in Mumbai & Software Development",
     template: "%s | BRAYON Technologies",
   },
   description:
-    "BRAYON Technologies builds reliable custom websites, e-commerce platforms, CRM/ERP systems, mobile apps, and automation tailored around how your business operates.",
+    "BRAYON Technologies is a Mumbai-based IT services and software development company building websites, e-commerce platforms, CRM/ERP systems, mobile apps, and automation.",
   applicationName: COMPANY_INFO.name,
-  authors: [{ name: COMPANY_INFO.founder.name, url: SITE_URL }],
-  generator: "Next.js",
+  authors: [{ name: COMPANY_INFO.founder.name, url: `${SITE_URL}/about` }],
   keywords: [
-    "custom software development company",
-    "software development agency",
-    "Next.js development company",
-    "hire Next.js developers",
-    "Laravel development company",
-    "hire Laravel developers",
-    "Vue.js development agency",
-    "hire Vue.js developers",
-    "React full stack developers",
-    "SaaS MVP development in 30 days",
-    "enterprise ERP development",
-    "business workflow automation",
-    "headless ecommerce developers",
-    "React Native mobile app development",
-    "cloud engineering AWS Docker",
-    "custom software development company India",
-    "Bajrangi Yadav technology lead",
+    "IT Services Company in Mumbai",
+    "Software Development Company in India",
+    "Website Development Company",
+    "Laravel Development Company",
+    "Custom CRM Software Development",
+    "ERP Software Development",
+    "E-commerce Development Company",
+    "Mobile App Development Company",
     "BRAYON Technologies",
-    "brayon tech",
   ],
   referrer: "origin-when-cross-origin",
-  creator: "Bajrangi Yadav",
-  publisher: "BRAYON Technologies",
+  creator: COMPANY_INFO.founder.name,
+  publisher: COMPANY_INFO.name,
   formatDetection: {
     email: true,
     address: true,
     telephone: true,
   },
-  alternates: {
-    canonical: "./",
-    languages: {
-      "en-US": SITE_URL,
-      "en-GB": SITE_URL,
-      "en-IN": SITE_URL,
-      "x-default": SITE_URL,
-    },
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/brayon-icon-square.png", type: "image/png", sizes: "256x256" },
+      { url: "/brayon-icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/brayon-icon-512.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/brayon-icon-square.png", sizes: "180x180" }],
     shortcut: ["/favicon.ico"],
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: "BRAYON Technologies | Custom Software, Web & Cloud Engineering",
+    title: "BRAYON Technologies | IT Services & Custom Software Development",
     description:
-      "Full-stack IT services, modern web applications, e-commerce, CRM/ERP platforms, mobile apps, and workflow automation led by senior engineering leadership.",
+      "Custom websites, e-commerce platforms, CRM/ERP systems, mobile apps, and workflow automation led by senior engineering leadership in Mumbai.",
     url: SITE_URL,
     siteName: COMPANY_INFO.name,
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -100,9 +88,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BRAYON Technologies | Enterprise Software & Cloud Engineering",
+    title: "BRAYON Technologies | IT Services & Software Development",
     description:
-      "We build practical websites, e-commerce platforms, CRM/ERP software, and mobile apps tailored to your business.",
+      "Practical websites, e-commerce platforms, CRM/ERP software, and mobile apps tailored to your business.",
     images: ["/brayon-og-image.jpg"],
   },
   robots: {
@@ -118,9 +106,13 @@ export const metadata: Metadata = {
     },
   },
   category: "technology",
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
-  },
+  ...(rawGscToken
+    ? {
+        verification: {
+          google: rawGscToken,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -128,7 +120,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Comprehensive Schema.org JSON-LD Structured Data for Google Rich Snippets
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -137,104 +128,119 @@ export default function RootLayout({
     alternateName: COMPANY_INFO.alternateNames,
     legalName: COMPANY_INFO.legalName,
     url: SITE_URL,
-    logo: `${SITE_URL}/brayon-icon-square.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/brayon-icon-square.png`,
+      width: 256,
+      height: 256,
+    },
     image: `${SITE_URL}/brayon-og-image.jpg`,
     description: COMPANY_INFO.description,
     slogan: COMPANY_INFO.slogan,
-    sameAs: [
-      COMPANY_INFO.social.github,
-      COMPANY_INFO.social.githubRepo,
-    ],
+    sameAs: [COMPANY_INFO.social.github],
     founder: {
       "@type": "Person",
+      "@id": `${SITE_URL}/about#founder`,
       name: COMPANY_INFO.founder.name,
       jobTitle: COMPANY_INFO.founder.title,
       email: COMPANY_INFO.founder.email,
       url: `${SITE_URL}/about`,
     },
-    telephone: "+91-7385121432",
+    telephone: COMPANY_INFO.contact.phone,
     email: COMPANY_INFO.contact.email,
     address: {
       "@type": "PostalAddress",
-      "addressLocality": "Mumbai",
-      "addressRegion": "Maharashtra",
-      "addressCountry": "IN",
+      addressLocality: COMPANY_INFO.contact.address.locality,
+      addressRegion: COMPANY_INFO.contact.address.region,
+      addressCountry: COMPANY_INFO.contact.address.country,
     },
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer service",
-        telephone: "+91-7385121432",
+        telephone: COMPANY_INFO.contact.phone,
         email: COMPANY_INFO.contact.supportEmail,
         availableLanguage: ["English", "Hindi"],
       },
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        telephone: "+91-7385121432",
+        telephone: COMPANY_INFO.contact.phone,
         email: COMPANY_INFO.contact.salesEmail,
         availableLanguage: ["English", "Hindi"],
       },
     ],
-    priceRange: "₹35,000 - ₹5,00,000+ ($550 - $6,000+)",
-    currenciesAccepted: "USD, INR, EUR, GBP, AED",
-    paymentAccepted: "Wire Transfer, Stripe, Razorpay, Bank Transfer",
+    priceRange: "₹15,000 - ₹5,00,000+",
+    currenciesAccepted: "INR, USD, EUR, GBP, AED",
     areaServed: [
+      { "@type": "City", name: "Mumbai" },
+      { "@type": "Country", name: "India" },
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
       { "@type": "Country", name: "United Arab Emirates" },
-      { "@type": "Country", name: "India" },
-      { "@type": "Country", name: "Canada" },
-      { "@type": "Country", name: "Australia" },
-      { "@type": "Country", name: "Singapore" },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Software Development Services",
+      name: "IT & Software Development Services",
       itemListElement: [
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Custom Web & SaaS Engineering",
+            name: "Website Development",
+            url: `${SITE_URL}/services/web-development`,
             description:
-              "Bespoke full-stack web applications and SaaS platforms built with Next.js, React, Node.js, and TypeScript.",
+              "Fast, responsive corporate websites, customer portals, and SEO-ready web platforms.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Enterprise ERP & Workflow Automation",
+            name: "Custom Software Development",
+            url: `${SITE_URL}/custom-software-development`,
             description:
-              "Role-based multi-branch ERP systems, warehouse tracking, and automated GST-compliant invoicing.",
+              "Bespoke web applications, verification engines, and SaaS MVPs built with Next.js, Laravel, and Node.js.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "High-Converting Headless E-Commerce",
+            name: "Laravel Development",
+            url: `${SITE_URL}/laravel-development`,
             description:
-              "Fast decoupled storefronts with responsive catalog search and multi-gateway checkout.",
+              "Enterprise Laravel applications, RESTful APIs, queued workers, and legacy PHP modernization.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Cross-Platform Mobile App Development",
+            name: "Custom CRM & ERP Software Development",
+            url: `${SITE_URL}/crm-erp-development`,
             description:
-              "Native-performance iOS and Android applications built with React Native.",
+              "Multi-branch CRM and ERP platforms, inventory tracking, role-based access, and GST billing.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Free 15-Minute Architecture & Performance Audit",
+            name: "E-Commerce Development",
+            url: `${SITE_URL}/ecommerce-development`,
             description:
-              "Complimentary 5-point inspection of website speed, database queries, and conversion bottlenecks.",
+              "D2C storefronts and B2B wholesale ordering platforms with Razorpay, Stripe, and UPI checkout.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Mobile App Development",
+            url: `${SITE_URL}/mobile-app-development`,
+            description:
+              "Cross-platform iOS and Android applications built with React Native and Flutter.",
           },
         },
       ],
@@ -248,19 +254,32 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Global Organization JSON-LD for Google Knowledge Graph & Brand Panel */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
       <body
-        className="min-h-screen bg-[#070B19] text-slate-100 antialiased selection:bg-blue-600 selection:text-white"
+        className="min-h-screen bg-[#070a12] text-slate-100 antialiased selection:bg-blue-600 selection:text-white"
         suppressHydrationWarning
       >
         {children}
         <Analytics />
         <SpeedInsights />
+        {GA_MEASUREMENT_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="brayon-ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true, send_page_view: true });`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

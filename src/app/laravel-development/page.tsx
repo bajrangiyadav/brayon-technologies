@@ -29,9 +29,9 @@ import {
 export const metadata: Metadata = {
   title: "Laravel Development Company in Mumbai & India",
   description:
-    "Enterprise Laravel development company in Mumbai & India. We engineer high-performance web applications, custom REST APIs, queued worker backends, and scalable databases with 100% code ownership.",
+    "Hire a Laravel development company in Mumbai & India for custom web apps, RESTful APIs, queued workers, and legacy PHP modernization with 100% source code ownership.",
   alternates: {
-    canonical: "/laravel-development",
+    canonical: `${SITE_URL}/laravel-development`,
   },
   openGraph: {
     title: "Laravel Development Company in Mumbai & India | BRAYON Technologies",
@@ -128,11 +128,7 @@ export default function LaravelDevelopmentPage() {
     name: "Enterprise Laravel Development Services",
     serviceType: "Web & API Development",
     provider: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
-      telephone: COMPANY_INFO.contact.phone,
-      email: COMPANY_INFO.contact.email,
+      "@id": `${SITE_URL}/#organization`,
     },
     areaServed: [
       { "@type": "City", name: "Mumbai" },
@@ -144,31 +140,6 @@ export default function LaravelDevelopmentPage() {
     description:
       "Enterprise Laravel development company engineering custom web applications, REST APIs, and high-performance database architectures with 100% code ownership.",
     url: `${SITE_URL}/laravel-development`,
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: `${SITE_URL}/services`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Laravel Development",
-        item: `${SITE_URL}/laravel-development`,
-      },
-    ],
   };
 
   const faqSchema = {
@@ -189,10 +160,6 @@ export default function LaravelDevelopmentPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
@@ -394,13 +361,45 @@ export default function LaravelDevelopmentPage() {
                   key={faq.question}
                   className="p-6 rounded-2xl bg-[#090e1b] border border-white/[0.08]"
                 >
-                  <h4 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
                     <HelpCircle className="w-4 h-4 text-blue-400 shrink-0" />
                     <span>{faq.question}</span>
-                  </h4>
+                  </h3>
                   <p className="text-sm text-slate-300 leading-relaxed pl-6">{faq.answer}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="max-w-3xl mx-auto mt-10 pt-6 border-t border-white/[0.08]">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                Related Guides &amp; Services
+              </p>
+              <div className="flex flex-wrap gap-2.5 text-xs font-mono">
+                <Link
+                  href="/insights/how-to-choose-laravel-development-company-india"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Guide: Choosing a Laravel Company →
+                </Link>
+                <Link
+                  href="/insights/laravel-api-development-enterprise-use-cases"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Laravel API Use Cases →
+                </Link>
+                <Link
+                  href="/services/api-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  API &amp; System Integration →
+                </Link>
+                <Link
+                  href="/custom-software-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Custom Software Development →
+                </Link>
+              </div>
             </div>
           </Container>
         </Section>

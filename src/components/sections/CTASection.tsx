@@ -30,7 +30,7 @@ export function CTASection() {
             <Button
               variant="outline"
               size="lg"
-              href="https://wa.me/917385121432?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project."
+              href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project.`}
               target="_blank"
               rel="noopener noreferrer"
               iconLeft={<WhatsAppIcon className="w-4 h-4 text-[#25D366]" />}

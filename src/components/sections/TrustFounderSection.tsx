@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, ArrowRight } from "lucide-react";
 import Container from "../common/Container";
@@ -8,12 +7,6 @@ import SectionHeading from "../common/SectionHeading";
 import FadeUp from "../animations/FadeUp";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
 import { COMPANY_INFO } from "@/utils/siteConfig";
-
-/**
- * Set to a real image path inside /public (e.g. "/images/founder.jpg")
- * once the founder photo is added. While empty, displays the clean BY monogram.
- */
-const FOUNDER_PHOTO_SRC = "";
 
 export function TrustFounderSection() {
   return (
@@ -28,23 +21,11 @@ export function TrustFounderSection() {
         <FadeUp delay={0.08}>
           <div className="rounded-2xl bg-[#090f1d] border border-white/[0.08] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-left">
             <div className="flex items-start gap-5">
-              {FOUNDER_PHOTO_SRC ? (
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-blue-500/35 shrink-0">
-                  <Image
-                    src={FOUNDER_PHOTO_SRC}
-                    alt={COMPANY_INFO.founder.name}
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-blue-500/35 bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center shrink-0">
-                  <span className="font-mono text-xl sm:text-2xl font-bold text-blue-200">
-                    BY
-                  </span>
-                </div>
-              )}
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-blue-500/35 bg-gradient-to-br from-blue-900 to-slate-900 flex items-center justify-center shrink-0">
+                <span className="font-mono text-xl sm:text-2xl font-bold text-blue-200">
+                  BY
+                </span>
+              </div>
 
               <div className="space-y-2 max-w-2xl">
                 <div className="text-xs font-mono text-blue-400 uppercase tracking-wider">

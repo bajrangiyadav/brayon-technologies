@@ -27,11 +27,11 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom Software Development Company India",
+  title: "Software Development Company in India | Custom Platforms",
   description:
-    "Bespoke custom software development company in India. Partner directly with senior architects to engineer scalable web platforms, SaaS MVPs, and internal workflow tools with 100% IP ownership.",
+    "Partner with a custom software development company in India led by senior architects. We build bespoke web platforms, SaaS MVPs, and internal tools with 100% IP ownership.",
   alternates: {
-    canonical: "/custom-software-development",
+    canonical: `${SITE_URL}/custom-software-development`,
   },
   openGraph: {
     title: "Custom Software Development Company India | BRAYON Technologies",
@@ -128,13 +128,10 @@ export default function CustomSoftwareDevelopmentPage() {
     name: "Custom Software Development Services",
     serviceType: "Software Engineering",
     provider: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
-      telephone: COMPANY_INFO.contact.phone,
-      email: COMPANY_INFO.contact.email,
+      "@id": `${SITE_URL}/#organization`,
     },
     areaServed: [
+      { "@type": "City", name: "Mumbai" },
       { "@type": "Country", name: "India" },
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
@@ -143,31 +140,6 @@ export default function CustomSoftwareDevelopmentPage() {
     description:
       "Bespoke custom software development company in India engineering high-performance web platforms, SaaS applications, and business operational tools with 100% IP ownership.",
     url: `${SITE_URL}/custom-software-development`,
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: `${SITE_URL}/services`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Custom Software Development",
-        item: `${SITE_URL}/custom-software-development`,
-      },
-    ],
   };
 
   const faqSchema = {
@@ -188,10 +160,6 @@ export default function CustomSoftwareDevelopmentPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
@@ -375,13 +343,45 @@ export default function CustomSoftwareDevelopmentPage() {
                   key={faq.question}
                   className="p-6 rounded-2xl bg-[#090e1b] border border-white/[0.08]"
                 >
-                  <h4 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-white mb-2 flex items-center gap-2">
                     <HelpCircle className="w-4 h-4 text-blue-400 shrink-0" />
                     <span>{faq.question}</span>
-                  </h4>
+                  </h3>
                   <p className="text-sm text-slate-300 leading-relaxed pl-6">{faq.answer}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="max-w-3xl mx-auto mt-10 pt-6 border-t border-white/[0.08]">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                Related Guides &amp; Services
+              </p>
+              <div className="flex flex-wrap gap-2.5 text-xs font-mono">
+                <Link
+                  href="/insights/when-does-a-business-need-custom-software"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  When to Build Custom Software →
+                </Link>
+                <Link
+                  href="/services/custom-software-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Architecture &amp; Service Specs →
+                </Link>
+                <Link
+                  href="/laravel-development"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Laravel Development →
+                </Link>
+                <Link
+                  href="/engagement-models"
+                  className="px-3.5 py-2 rounded-lg bg-[#090e1b] border border-white/[0.08] hover:border-blue-500/40 text-slate-200 hover:text-white transition-colors"
+                >
+                  Engagement Models →
+                </Link>
+              </div>
             </div>
           </Container>
         </Section>

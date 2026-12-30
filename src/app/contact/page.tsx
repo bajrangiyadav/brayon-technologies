@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -48,12 +48,20 @@ export default function ContactPage() {
       "Get in touch directly with Founder & Solutions Architect Bajrangi Yadav for software engineering projects.",
     url: `${SITE_URL}/contact`,
     mainEntity: {
-      "@type": "Person",
-      name: "Bajrangi Yadav",
-      jobTitle: "Founder & Solutions Architect",
-      telephone: "+91-7385121432",
-      email: COMPANY_INFO.founder.email,
+      "@id": `${SITE_URL}/about#founder`,
     },
+    about: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE_URL}/contact` },
+    ],
   };
 
   return (
@@ -62,17 +70,13 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Navbar />
       <main className="flex-grow pt-24 sm:pt-28">
-        <Suspense
-          fallback={
-            <div className="py-24 text-center text-sm font-mono text-slate-400">
-              Loading project inquiry form...
-            </div>
-          }
-        >
-          <ContactClient />
-        </Suspense>
+        <ContactClient />
       </main>
       <Footer />
       <FloatingWhatsAppButton />

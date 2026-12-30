@@ -61,6 +61,7 @@ export const metadata: Metadata = {
       "Full-stack software engineering, cloud, QA, design, and advisory services — with clear in-house vs partner delivery transparency.",
     url: `${SITE_URL}/services`,
     siteName: COMPANY_INFO.name,
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -71,6 +72,13 @@ export const metadata: Metadata = {
         alt: "BRAYON Technologies IT Services",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "IT Services & Software Development Portfolio | BRAYON Technologies",
+    description:
+      "Web, E-commerce, CRM/ERP, Custom Software, Mobile Apps, AI Automation, Cloud & DevOps, QA, UI/UX, SEO, and Consulting.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
@@ -89,9 +97,7 @@ export default function ServicesPage() {
         description: group.summary,
         url: `${SITE_URL}/services/${group.primarySlug}`,
         provider: {
-          "@type": "Organization",
-          name: COMPANY_INFO.name,
-          url: SITE_URL,
+          "@id": `${SITE_URL}/#organization`,
         },
       },
     })),

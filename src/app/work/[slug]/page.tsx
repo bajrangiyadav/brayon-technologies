@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { caseStudies } from "@/data/caseStudies";
 
 interface Props {
@@ -13,5 +13,5 @@ export async function generateStaticParams() {
 
 export default async function WorkSlugPage({ params }: Props) {
   const { slug } = await params;
-  redirect(`/case-studies/${slug}`);
+  permanentRedirect(`/case-studies/${slug}`);
 }

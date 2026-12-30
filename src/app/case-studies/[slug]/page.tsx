@@ -5,7 +5,7 @@ import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/layout/Footer";
 import { caseStudies, getCaseStudyBySlug, getRelatedCaseStudies } from "@/data/caseStudies";
 import { CaseStudyDetailClient } from "./CaseStudyDetailClient";
-import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
+import { SITE_URL } from "@/utils/siteConfig";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: project.seo.description,
     keywords: project.seo.keywords,
     alternates: {
-      canonical: `/case-studies/${project.slug}`,
+      canonical: pageUrl,
     },
     openGraph: {
       title: `${project.title} | BRAYON Technologies Case Study`,
@@ -84,14 +84,14 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     image: ogImageUrl,
     url: `${SITE_URL}/case-studies/${project.slug}`,
     author: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
+      "@id": `${SITE_URL}/#organization`,
     },
     publisher: {
-      "@type": "Organization",
-      name: COMPANY_INFO.name,
-      url: SITE_URL,
+      "@id": `${SITE_URL}/#organization`,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/case-studies/${project.slug}`,
     },
     about: {
       "@type": "SoftwareSourceCode",
@@ -99,40 +99,11 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     },
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Case Studies",
-        item: `${SITE_URL}/case-studies`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.title,
-        item: `${SITE_URL}/case-studies/${project.slug}`,
-      },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Navbar />
       <CaseStudyDetailClient caseStudy={project} relatedProjects={related} />

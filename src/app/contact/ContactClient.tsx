@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { Suspense, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -138,9 +138,35 @@ const contactFormSchema = z.object({
 
 type ContactFormInputs = z.infer<typeof contactFormSchema>;
 
-export default function ContactClient() {
+interface ContactUrlParams {
+  interest: string | null;
+  budget: string | null;
+  industry: string | null;
+  type: string | null;
+}
+
+function ContactQuerySync({
+  onParams,
+}: {
+  onParams: (params: ContactUrlParams) => void;
+}) {
   const searchParams = useSearchParams();
-  const { trackLeadSubmit, trackCTA } = useAnalytics();
+  const interest = searchParams.get("interest") || searchParams.get("service");
+  const budget = searchParams.get("budget");
+  const industry = searchParams.get("industry");
+  const type = searchParams.get("type");
+
+  React.useEffect(() => {
+    if (interest || budget || industry || type) {
+      onParams({ interest, budget, industry, type });
+    }
+  }, [interest, budget, industry, type, onParams]);
+
+  return null;
+}
+
+export default function ContactClient() {
+  const { trackLeadSubmit, trackWhatsAppClick } = useAnalytics();
 
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
   const [submissionState, setSubmissionState] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -148,12 +174,17 @@ export default function ContactClient() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isConsultOpen, setIsConsultOpen] = useState(false);
 
-  const interestParam = searchParams.get("interest");
-  const budgetParam = searchParams.get("budget");
-  const industryParam = searchParams.get("industry");
-  const typeParam = searchParams.get("type");
+  const [urlParams, setUrlParams] = useState<ContactUrlParams>({
+    interest: null,
+    budget: null,
+    industry: null,
+    type: null,
+  });
 
-  const isReferral = typeParam === "referral";
+  const interestParam = urlParams.interest;
+  const budgetParam = urlParams.budget;
+  const industryParam = urlParams.industry;
+  const isReferral = urlParams.type === "referral";
 
   const {
     register,
@@ -170,36 +201,39 @@ export default function ContactClient() {
       phone: "",
       company: "",
       email: "",
-      industry: industryParam || "",
-      projectType: matchCategory(interestParam),
-      budget: matchBudget(budgetParam),
+      industry: "",
+      projectType: "Custom Software",
+      budget: BUDGET_OPTIONS[1].label,
       timeline: "Within 1 Month",
-      message: isReferral
-        ? "I would like to refer a client for a software project (15% referral program)."
-        : "",
+      message: "",
       consent: true,
       website: "",
     },
     mode: "onBlur",
   });
 
-  useEffect(() => {
-    if (interestParam) {
-      setValue("projectType", matchCategory(interestParam));
-    }
-    if (budgetParam) {
-      setValue("budget", matchBudget(budgetParam));
-    }
-    if (industryParam) {
-      setValue("industry", industryParam);
-    }
-    if (isReferral) {
-      setValue(
-        "message",
-        "I would like to refer a client for a software project (15% referral program)."
+  const handleQueryParams = useCallback(
+    (params: ContactUrlParams) => {
+      setUrlParams((prev) =>
+        prev.interest === params.interest &&
+        prev.budget === params.budget &&
+        prev.industry === params.industry &&
+        prev.type === params.type
+          ? prev
+          : params
       );
-    }
-  }, [interestParam, budgetParam, industryParam, isReferral, setValue]);
+      if (params.interest) setValue("projectType", matchCategory(params.interest));
+      if (params.budget) setValue("budget", matchBudget(params.budget));
+      if (params.industry) setValue("industry", params.industry);
+      if (params.type === "referral") {
+        setValue(
+          "message",
+          "I would like to refer a client for a software project (15% referral program)."
+        );
+      }
+    },
+    [setValue]
+  );
 
   const selectedProjectType = watch("projectType");
   const selectedBudget = watch("budget");
@@ -266,6 +300,9 @@ export default function ContactClient() {
 
   return (
     <div className="flex flex-col">
+      <Suspense fallback={null}>
+        <ContactQuerySync onParams={handleQueryParams} />
+      </Suspense>
       {/* Header Hero */}
       <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#0a1128] via-[#070a12] to-[#070a12] py-14 md:py-20">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
@@ -360,18 +397,18 @@ export default function ContactClient() {
                       Phone &amp; WhatsApp Direct
                     </div>
                     <a
-                      href="https://wa.me/917385121432?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project%20with%20BRAYON."
+                      href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20software%20project%20with%20BRAYON.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() =>
-                        trackCTA("WhatsApp Direct", "contact_sidebar", "https://wa.me/917385121432")
+                        trackWhatsAppClick("contact_sidebar", `https://wa.me/${COMPANY_INFO.contact.whatsappNumber}`)
                       }
                       className="text-sm font-medium text-white hover:text-emerald-400 transition-colors block"
                     >
-                      WhatsApp: +91 73851 21432
+                      WhatsApp: {COMPANY_INFO.contact.phoneDisplay}
                     </a>
                     <a
-                      href="tel:+917385121432"
+                      href={`tel:${COMPANY_INFO.contact.phone.replace(/[^+\d]/g, "")}`}
                       className="text-xs text-slate-400 hover:text-blue-400 transition-colors block mt-0.5"
                     >
                       Click to call directly
@@ -512,12 +549,15 @@ export default function ContactClient() {
                       <a
                         href={
                           submissionResponse?.whatsappUrl ||
-                          `https://wa.me/917385121432?text=${encodeURIComponent(
+                          `https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=${encodeURIComponent(
                             `Hi Bajrangi, I just submitted my project inquiry (${submissionResponse?.leadId || ""}) on BRAYON Technologies.`
                           )}`
                         }
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackWhatsAppClick("contact_success", submissionResponse?.whatsappUrl)
+                        }
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm shadow-lg shadow-emerald-950/50 transition-all"
                       >
                         <WhatsAppIcon className="w-4 h-4 fill-white shrink-0" />
@@ -649,9 +689,12 @@ export default function ContactClient() {
                             <ArrowRight className="w-4 h-4" />
                           </button>
                           <a
-                            href="https://wa.me/917385121432?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20project%20directly%20on%20WhatsApp."
+                            href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=Hi%20Bajrangi,%20I%20would%20like%20to%20discuss%20a%20project%20directly%20on%20WhatsApp.`}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() =>
+                              trackWhatsAppClick("contact_step1", `https://wa.me/${COMPANY_INFO.contact.whatsappNumber}`)
+                            }
                             className="py-3.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                           >
                             <WhatsAppIcon className="w-4 h-4" />

@@ -65,9 +65,9 @@ export function Footer() {
 
           {/* Company */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Company
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
@@ -81,9 +81,9 @@ export function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               IT Services
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm">
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
@@ -102,9 +102,9 @@ export function Footer() {
 
           {/* Industries */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Industries
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm">
               {footerLinks.industries.map((link) => (
                 <li key={link.label}>
@@ -118,9 +118,9 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Contact
-            </h4>
+            </p>
             <div className="space-y-3 text-sm">
               <a
                 href={`mailto:${COMPANY_INFO.contact.email}`}

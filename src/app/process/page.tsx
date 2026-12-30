@@ -38,6 +38,7 @@ export const metadata: Metadata = {
       "Predictable milestone-based delivery with working previews, clean Git ownership, and direct leadership oversight.",
     url: `${SITE_URL}/process`,
     siteName: COMPANY_INFO.name,
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -48,6 +49,13 @@ export const metadata: Metadata = {
         alt: "BRAYON Technologies Development Process",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Development Process | BRAYON Technologies",
+    description:
+      "Our 6-stage milestone workflow from discovery and UX wireframes to launch and post-launch warranty.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
@@ -133,21 +141,8 @@ const STAGES = [
 ];
 
 export default function ProcessPage() {
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Development Process", item: `${SITE_URL}/process` },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
       <Navbar />
 
       <main className="flex-grow pt-28">

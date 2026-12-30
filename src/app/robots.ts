@@ -6,18 +6,18 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/admin"],
+        allow: ["/", "/_next/static/"],
+        disallow: ["/api/", "/admin", "/admin/"],
       },
       {
         userAgent: "Googlebot",
-        allow: "/",
-        disallow: ["/api/", "/admin"],
+        allow: ["/", "/_next/static/"],
+        disallow: ["/api/", "/admin", "/admin/"],
       },
       {
         userAgent: "Bingbot",
-        allow: "/",
-        disallow: ["/api/", "/admin"],
+        allow: ["/", "/_next/static/"],
+        disallow: ["/api/", "/admin", "/admin/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

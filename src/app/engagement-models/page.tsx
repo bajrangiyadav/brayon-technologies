@@ -34,6 +34,7 @@ export const metadata: Metadata = {
       "Transparent milestone billing, clear scope control, NDA readiness, and 100% source code ownership.",
     url: `${SITE_URL}/engagement-models`,
     siteName: COMPANY_INFO.name,
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -44,6 +45,13 @@ export const metadata: Metadata = {
         alt: "BRAYON Technologies Engagement Models",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engagement Models & Pricing Options | BRAYON Technologies",
+    description:
+      "Fixed-Scope builds, Phased Delivery, Dedicated Retainers, and Discovery Sprints with 100% IP ownership.",
+    images: ["/brayon-og-image.jpg"],
   },
 };
 
@@ -111,21 +119,8 @@ const MODELS = [
 ];
 
 export default function EngagementModelsPage() {
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Engagement Models", item: `${SITE_URL}/engagement-models` },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
       <Navbar />
 
       <main className="flex-grow pt-28">

@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { submitLead } from "@/services/crm/contactService";
+import { COMPANY_INFO } from "@/utils/siteConfig";
+import { analytics } from "@/services/analytics/analytics";
 
 interface ShortInquiryModalProps {
   isOpen: boolean;
@@ -358,9 +360,10 @@ export function ShortInquiryModal({
                   )}
                 </button>
                 <a
-                  href="https://wa.me/917385121432?text=Hi%20Bajrangi,%20I%20would%20like%20to%20book%20a%20free%20consultation."
+                  href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}?text=Hi%20Bajrangi,%20I%20would%20like%20to%20book%20a%20free%20consultation.`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => analytics.trackWhatsAppClick("short_inquiry_modal")}
                   className="py-3 px-4 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4" />

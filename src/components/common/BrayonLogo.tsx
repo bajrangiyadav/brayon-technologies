@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 
 interface BrayonLogoProps {
-  /** Visual size preset suited for navbar, footer, or admin headers */
+  /** Visual size preset suited for navbar, mobile drawer, footer, or admin headers */
   size?: "sm" | "md" | "lg";
   /** Preload icon image (use true in header Navbar) */
   priority?: boolean;
@@ -13,22 +13,22 @@ interface BrayonLogoProps {
 
 const SIZE_MAP = {
   sm: {
-    icon: 28,
+    icon: 30,
     gap: "gap-2",
-    wordmark: "text-[17px]",
-    sub: "text-[7px]",
+    wordmark: "text-[16px]",
+    sub: "text-[6.5px]",
     subMt: "mt-[2px]",
   },
   md: {
-    icon: 34,
-    gap: "gap-2.5",
+    icon: 38,
+    gap: "gap-2",
     wordmark: "text-[20px]",
     sub: "text-[7.5px]",
     subMt: "mt-[3px]",
   },
   lg: {
-    icon: 40,
-    gap: "gap-3",
+    icon: 44,
+    gap: "gap-2.5",
     wordmark: "text-[23px]",
     sub: "text-[8.5px]",
     subMt: "mt-[3px]",
@@ -51,9 +51,9 @@ export function BrayonLogo({
     <span
       className={`inline-flex items-center ${s.gap} select-none whitespace-nowrap ${className}`}
     >
-      {/* Real BRAYON ribbon-B brand mark */}
+      {/* Official BRAYON Ribbon-B brand mark (256x256 square, transparent) */}
       <Image
-        src="/brayon-icon-clean.png"
+        src="/brayon-icon-square.png"
         alt=""
         width={s.icon}
         height={s.icon}
@@ -62,8 +62,8 @@ export function BrayonLogo({
         aria-hidden="true"
       />
 
-      {/* Razor-sharp aligned wordmark matching brayon-logo-showcase.png */}
-      <span className="inline-flex flex-col leading-none">
+      {/* Crisp aligned wordmark matching official brayon-logo-showcase.png */}
+      <span className="inline-flex flex-col justify-center leading-none">
         <span
           className={`font-sans font-extrabold ${s.wordmark} tracking-[0.07em] leading-none ${primaryText}`}
         >

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: insight.seo?.description || insight.excerpt,
     keywords: insight.seo?.keywords,
     alternates: {
-      canonical: `/insights/${insight.slug}`,
+      canonical: url,
     },
     openGraph: {
       title: insight.title,
@@ -89,19 +89,17 @@ export default async function InsightDetailPage({ params }: PageProps) {
     '@type': 'TechArticle',
     headline: insight.title,
     description: insight.excerpt,
+    image: `${SITE_URL}/brayon-og-image.jpg`,
     datePublished: insight.publishedAt,
+    dateModified: insight.publishedAt,
     author: {
       '@type': 'Person',
       name: insight.author,
       jobTitle: insight.authorRole || 'Senior Engineer',
+      url: `${SITE_URL}/about`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: COMPANY_INFO.name,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/brayon-icon-square.png`,
-      },
+      '@id': `${SITE_URL}/#organization`,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -110,40 +108,11 @@ export default async function InsightDetailPage({ params }: PageProps) {
     keywords: insight.tags.join(', '),
   };
 
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: SITE_URL,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Insights',
-        item: `${SITE_URL}/insights`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: insight.title,
-        item: `${SITE_URL}/insights/${insight.slug}`,
-      },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <Navbar />
       <main className="flex-grow pt-24 sm:pt-28">

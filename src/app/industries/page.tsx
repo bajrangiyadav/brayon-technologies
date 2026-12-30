@@ -10,6 +10,7 @@ import SectionHeading from "@/components/common/SectionHeading";
 import Eyebrow from "@/components/common/Eyebrow";
 import Button from "@/components/common/Button";
 import Card from "@/components/common/Card";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import FadeUp from "@/components/animations/FadeUp";
 import { industries } from "@/data/industries";
 import { caseStudies } from "@/data/caseStudies";
@@ -26,9 +27,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Industries Served | BRAYON Technologies",
     description:
-      "9 dedicated industry solution pages covering business challenges, recommended systems, real use cases, and relevant services.",
+      "Industry-specific software solutions covering business challenges, recommended systems, real use cases, and relevant services.",
     url: `${SITE_URL}/industries`,
     siteName: COMPANY_INFO.name,
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -40,6 +42,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Industries Served | BRAYON Technologies",
+    description:
+      "Custom software solutions tailored for Manufacturing, Logistics, Retail, Healthcare, Education, Finance, Real Estate, and SaaS.",
+    images: ["/brayon-og-image.jpg"],
+  },
 };
 
 export default function IndustriesPage() {
@@ -50,14 +59,37 @@ export default function IndustriesPage() {
       !["ecommerce-retail", "logistics-mobility", "startups-digital"].includes(ind.slug)
   );
 
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Industries Served by BRAYON Technologies",
+    url: `${SITE_URL}/industries`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: industries.map((ind, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${SITE_URL}/industries/${ind.slug}`,
+        name: ind.name,
+      })),
+    },
+  };
+
   return (
     <div className="min-h-screen bg-[#070a12] text-slate-100 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
       <Navbar />
 
       <main className="flex-grow pt-28">
         {/* Header Hero */}
         <section className="py-16 md:py-24 border-b border-white/[0.08] relative">
           <Container>
+            <div className="mb-6">
+              <Breadcrumbs items={[{ label: "Industries" }]} />
+            </div>
             <div className="max-w-3xl">
               <FadeUp delay={0.05}>
                 <Eyebrow>INDUSTRY-SPECIFIC SOLUTIONS</Eyebrow>

@@ -47,7 +47,6 @@ export function InsightDetailClient({
             <Breadcrumbs
               items={[
                 { label: 'Insights', href: '/insights' },
-                { label: insight.category.replace('-', ' '), href: '/insights' },
                 { label: insight.title },
               ]}
             />

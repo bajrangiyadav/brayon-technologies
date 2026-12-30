@@ -252,9 +252,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     category: "Custom Software Development",
     deliveryModel: "in-house",
     deliveryNote: "Designed, architected, and built directly by BRAYON Technologies' in-house engineering team.",
-    seoTitle: "Custom Software Development Services | BRAYON Technologies",
+    seoTitle: "Custom Software Engineering & Architecture | BRAYON Technologies",
     seoDescription:
-      "Custom software development led by senior solutions architect Bajrangi Yadav. Bespoke operational software, verification engines, and scalable web platforms with 100% IP ownership.",
+      "Detailed scope, capabilities, tech stack, and process for custom business software, verification portals, and multi-role admin platforms built by BRAYON Technologies.",
     keywords: [
       "Custom Software Development Services",
       "Custom Software Development Company",
@@ -356,9 +356,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     category: "Web & Website Development",
     deliveryModel: "in-house",
     deliveryNote: "Built in-house with modern semantic HTML5, Next.js, React, and Tailwind CSS.",
-    seoTitle: "Web Development Company in India | BRAYON Technologies",
+    seoTitle: "Website Development Company in Mumbai | BRAYON Technologies",
     seoDescription:
-      "Full-stack web development company in Mumbai, India. We build responsive business websites, customer portals, and SEO-ready web platforms.",
+      "Website development company in Mumbai building fast, mobile-first corporate websites, institutional portals, and SEO-ready Next.js web platforms with lead capture.",
     keywords: [
       "Web Development Company",
       "Web Development Company in India",
@@ -513,9 +513,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     category: "CRM & ERP Development",
     deliveryModel: "in-house",
     deliveryNote: "Custom CRM architecture, integrations, and onboarding delivered in-house.",
-    seoTitle: "Custom CRM Development Company | BRAYON Technologies",
+    seoTitle: "Custom CRM Software Development & Pipelines | BRAYON Technologies",
     seoDescription:
-      "Custom CRM software development for growing businesses. Manage leads, sales pipelines, follow-up reminders, quotations, and WhatsApp inquiries without per-seat fees.",
+      "Custom CRM software development for sales pipelines, automated WhatsApp/website lead capture, follow-up reminders, and PDF quotations with zero per-seat fees.",
     keywords: [
       "CRM Development Company",
       "Custom CRM Development",
@@ -589,9 +589,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     category: "CRM & ERP Development",
     deliveryModel: "in-house",
     deliveryNote: "Modular ERP architecture, database design, and rollout delivered in-house.",
-    seoTitle: "ERP Software Development Company | BRAYON Technologies",
+    seoTitle: "ERP Software Development & GST Billing | BRAYON Technologies",
     seoDescription:
-      "Custom ERP development for multi-branch operations, warehouse inventory, vendor purchase orders, GST invoicing, and operational reporting.",
+      "Custom ERP software development for multi-branch warehouse inventory, purchase orders, vendor ledgers, GST-compliant PDF invoicing, and role-based reporting.",
     keywords: [
       "ERP Software Development Company",
       "Custom ERP Development",
@@ -665,9 +665,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     category: "E-commerce Development",
     deliveryModel: "in-house",
     deliveryNote: "Storefront design, backend order engine, and payment integrations delivered in-house.",
-    seoTitle: "E-Commerce Website Development Services | BRAYON Technologies",
+    seoTitle: "E-Commerce Storefront & B2B Portal Capabilities | BRAYON Technologies",
     seoDescription:
-      "E-commerce development company in India building D2C online stores and B2B wholesale platforms with product variants, payment gateways, and order tracking.",
+      "Technical capabilities for D2C online stores and B2B wholesale portals: multi-weight variants, tiered bulk pricing, Razorpay/Stripe/UPI checkout, and order admin.",
     keywords: [
       "E-commerce Website Development Company",
       "E-commerce Development Services",
@@ -741,9 +741,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     category: "Mobile App Development",
     deliveryModel: "in-house",
     deliveryNote: "Cross-platform iOS & Android engineering delivered in-house using React Native and Flutter.",
-    seoTitle: "Mobile App Development Company | BRAYON Technologies",
+    seoTitle: "React Native & Flutter Mobile App Engineering | BRAYON Technologies",
     seoDescription:
-      "Cross-platform iOS and Android mobile app development using React Native and Flutter for customer ordering, field teams, and delivery dispatch.",
+      "Technical scope for cross-platform iOS and Android apps built with React Native and Flutter: offline sync, FCM push notifications, GPS maps, and store publishing.",
     keywords: [
       "Mobile App Development Company",
       "React Native App Development",
