@@ -1,10 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail } from "lucide-react";
+import { Phone, Mail, ExternalLink } from "lucide-react";
 import Container from "../common/Container";
 import BrayonLogo from "../common/BrayonLogo";
 import { WhatsAppIcon } from "../icons/WhatsAppIcon";
-import { COMPANY_INFO } from "@/utils/siteConfig";
+import { COMPANY_INFO, getActiveSocialProfiles } from "@/utils/siteConfig";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -61,6 +61,22 @@ export function Footer() {
             <p className="text-xs text-slate-500">
               {COMPANY_INFO.contact.address.locality}, {COMPANY_INFO.contact.address.region}, {COMPANY_INFO.contact.address.countryName}
             </p>
+            {getActiveSocialProfiles().length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {getActiveSocialProfiles().map((profile) => (
+                  <a
+                    key={profile.key}
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-xs text-slate-300 hover:text-white transition-colors"
+                  >
+                    <span>{profile.label}</span>
+                    <ExternalLink className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Company */}

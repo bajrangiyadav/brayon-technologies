@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ArrowRight, ChevronDown } from "lucide-react";
 import Container from "../common/Container";
 import Button from "../common/Button";
 import BrayonLogo from "../common/BrayonLogo";
-import MobileMenu from "./MobileMenu";
 import { SERVICE_CATEGORY_GROUPS } from "@/data/servicesData";
+
+const MobileMenu = lazy(() => import("./MobileMenu"));
 
 interface NavItem {
   label: string;
@@ -198,11 +199,15 @@ export function Navbar() {
         </Container>
       </header>
 
-      <MobileMenu
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-        items={NAV_ITEMS}
-      />
+      {mobileMenuOpen && (
+        <Suspense fallback={null}>
+          <MobileMenu
+            isOpen={mobileMenuOpen}
+            onClose={() => setMobileMenuOpen(false)}
+            items={NAV_ITEMS}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -1,0 +1,52 @@
+# BRAYON Technologies
+
+> Mumbai-based IT services and custom software development company building reliable websites, e-commerce platforms, CRM/ERP systems, mobile apps, and workflow automation for businesses and institutions in India and globally.
+
+Founded by Bajrangi Yadav (Founder & Solutions Architect). Direct senior leadership, milestone-based delivery, and 100% source code and IP ownership transferred on completion.
+
+- Website: https://www.brayontechnologies.com
+- Email: info@brayontechnologies.com
+- Founder Email: bajrangi@brayontechnologies.com
+- Phone / WhatsApp: +91 73851 21432
+- Location: Mumbai, Maharashtra, India
+- GitHub: https://github.com/bajrangiyadav
+- Sitemap: https://www.brayontechnologies.com/sitemap.xml
+
+## Core Pages
+
+- [Homepage](https://www.brayontechnologies.com/): Overview of services, completed projects, industries, starting budgets, process, and FAQs.
+- [IT Services Portfolio (A-L)](https://www.brayontechnologies.com/services): Complete catalog of 12 service categories with transparent in-house vs partner delivery notes.
+- [Industries Served](https://www.brayontechnologies.com/industries): Software solutions tailored for manufacturing, logistics, retail, healthcare, education, finance, real estate, startups, and professional services.
+- [Case Studies & Portfolio](https://www.brayontechnologies.com/case-studies): Delivered client websites, verification engines, e-commerce platforms, and custom business systems.
+- [Development Process](https://www.brayontechnologies.com/process): Our 6-stage milestone workflow from discovery and UX wireframes to launch and 30-day warranty.
+- [Engagement Models](https://www.brayontechnologies.com/engagement-models): Fixed-scope builds, phased delivery, retainers, and discovery sprints.
+- [Technology Stack](https://www.brayontechnologies.com/technology): Next.js, React, TypeScript, Laravel, PHP, Node.js, MySQL, PostgreSQL, Redis, React Native, Flutter, AWS, and Docker.
+- [AI & Workflow Automation](https://www.brayontechnologies.com/brayon-ai): Practical automation for WhatsApp inquiries, PDF/invoice extraction, lead routing, and reporting.
+- [Insights & Technical Guides](https://www.brayontechnologies.com/insights): Engineering guides on Laravel, custom CRM/ERP, e-commerce costs, and software architecture.
+- [About Us](https://www.brayontechnologies.com/about): Company background and founder details.
+- [Contact & Project Inquiry](https://www.brayontechnologies.com/contact): Request a quote or book a free consultation directly with engineering leadership.
+
+## Commercial Service Pages
+
+- [Laravel Development Company in Mumbai & India](https://www.brayontechnologies.com/laravel-development): Custom Laravel web apps, RESTful APIs, queued workers, and legacy PHP modernization.
+- [Custom Software Development Company in India](https://www.brayontechnologies.com/custom-software-development): Bespoke web applications, SaaS MVPs, and internal workflow tools.
+- [Custom CRM & ERP Software Development](https://www.brayontechnologies.com/crm-erp-development): Multi-branch CRM and ERP platforms, inventory tracking, RBAC, and GST billing.
+- [E-Commerce Development Company](https://www.brayontechnologies.com/ecommerce-development): D2C online stores and B2B wholesale ordering portals with Razorpay, Stripe, and UPI checkout.
+- [Mobile App Development Company](https://www.brayontechnologies.com/mobile-app-development): Cross-platform iOS and Android apps built with React Native and Flutter.
+
+## Selected Case Studies
+
+- [Jay Balaji Computer Education (JBCE)](https://www.brayontechnologies.com/case-studies/jbce): Student lifecycle portal and online roll-number certificate verification system.
+- [Mumbai Hindi Vidyapeeth (MHVP)](https://www.brayontechnologies.com/case-studies/mhvp): Multi-center examination and high-concurrency results portal.
+- [SafeGrowTrade](https://www.brayontechnologies.com/case-studies/safegrowtrade): B2B wholesale ordering and order lifecycle platform.
+- [Ashapura Dry Fruits](https://www.brayontechnologies.com/case-studies/ashapura-dry-fruits): D2C retail e-commerce store with weight variants and gift hampers.
+- [DriveZone](https://www.brayontechnologies.com/case-studies/drivezone): Automotive workshop job-card and repair operations system.
+- [HR SaaS Platform](https://www.brayontechnologies.com/case-studies/hr-saas): Multi-tenant HR, leave approval, and payroll PDF system.
+- [SM Logistics](https://www.brayontechnologies.com/case-studies/sm-logistics): Logistics and transportation web platform.
+- [Kalratri Dry Fruits](https://www.brayontechnologies.com/case-studies/kalratri-dry-fruits): Specialty food D2C online storefront.
+
+## Policies
+
+- [Privacy Policy](https://www.brayontechnologies.com/privacy)
+- [Terms of Service](https://www.brayontechnologies.com/terms)
+- [Cookie Policy](https://www.brayontechnologies.com/cookies)

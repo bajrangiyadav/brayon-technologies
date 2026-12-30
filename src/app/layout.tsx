@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
+import { SITE_URL, COMPANY_INFO, getActiveSocialProfiles } from "@/utils/siteConfig";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,11 +33,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "BRAYON Technologies | IT Services Company in Mumbai & Software Development",
+    default: "BRAYON Technologies | IT Services & Software, Mumbai",
     template: "%s | BRAYON Technologies",
   },
   description:
-    "BRAYON Technologies is a Mumbai-based IT services and software development company building websites, e-commerce platforms, CRM/ERP systems, mobile apps, and automation.",
+    "Mumbai IT services company building custom websites, e-commerce stores, CRM/ERP systems, mobile apps, and automation tailored to your business.",
   applicationName: COMPANY_INFO.name,
   authors: [{ name: COMPANY_INFO.founder.name, url: `${SITE_URL}/about` }],
   keywords: [
@@ -137,7 +137,7 @@ export default function RootLayout({
     image: `${SITE_URL}/brayon-og-image.jpg`,
     description: COMPANY_INFO.description,
     slogan: COMPANY_INFO.slogan,
-    sameAs: [COMPANY_INFO.social.github],
+    sameAs: getActiveSocialProfiles().map((profile) => profile.url),
     founder: {
       "@type": "Person",
       "@id": `${SITE_URL}/about#founder`,

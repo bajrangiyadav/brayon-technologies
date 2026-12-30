@@ -49,6 +49,11 @@ export const COMPANY_INFO = {
   social: {
     github: 'https://github.com/bajrangiyadav',
     githubRepo: 'https://github.com/bajrangiyadav/brayon-technologies',
+    linkedin: (process.env.NEXT_PUBLIC_LINKEDIN_URL || '').trim(),
+    instagram: (process.env.NEXT_PUBLIC_INSTAGRAM_URL || '').trim(),
+    x: (process.env.NEXT_PUBLIC_X_URL || '').trim(),
+    facebook: (process.env.NEXT_PUBLIC_FACEBOOK_URL || '').trim(),
+    youtube: (process.env.NEXT_PUBLIC_YOUTUBE_URL || '').trim(),
   },
   assets: {
     logo: `${SITE_URL}/brayon-icon-square.png`,
@@ -56,6 +61,19 @@ export const COMPANY_INFO = {
     favicon: `${SITE_URL}/favicon.ico`,
   },
 };
+
+/** Returns only verified, non-empty social profile URLs for sameAs & footer links. */
+export function getActiveSocialProfiles(): { label: string; url: string; key: string }[] {
+  const candidates = [
+    { key: 'github', label: 'GitHub', url: COMPANY_INFO.social.github },
+    { key: 'linkedin', label: 'LinkedIn', url: COMPANY_INFO.social.linkedin },
+    { key: 'instagram', label: 'Instagram', url: COMPANY_INFO.social.instagram },
+    { key: 'x', label: 'X (Twitter)', url: COMPANY_INFO.social.x },
+    { key: 'facebook', label: 'Facebook', url: COMPANY_INFO.social.facebook },
+    { key: 'youtube', label: 'YouTube', url: COMPANY_INFO.social.youtube },
+  ];
+  return candidates.filter((item) => /^https?:\/\//i.test(item.url));
+}
 
 /**
  * Returns a fully-qualified canonical URL for any route path.

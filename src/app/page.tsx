@@ -24,17 +24,17 @@ import { SITE_URL, COMPANY_INFO } from "@/utils/siteConfig";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BRAYON Technologies | IT Services Company in Mumbai & Software Development",
+    absolute: "BRAYON Technologies | IT Services & Software, Mumbai",
   },
   description:
-    "Mumbai-based IT services and custom software development company building websites, e-commerce stores, CRM/ERP systems, mobile apps, and automation tailored to your business.",
+    "Mumbai IT services company building custom websites, e-commerce stores, CRM/ERP systems, mobile apps, and automation tailored to your business.",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "BRAYON Technologies | IT Services Company in Mumbai & Software Development",
+    title: "BRAYON Technologies | IT Services & Software, Mumbai",
     description:
-      "Practical software built around your business — clear scope, milestone delivery, and dependable support from Mumbai to global clients.",
+      "Custom websites, e-commerce stores, CRM/ERP systems, mobile apps, and automation — built around your business with milestone delivery.",
     url: SITE_URL,
     siteName: COMPANY_INFO.name,
     locale: "en_IN",
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "BRAYON Technologies - Building Digital Experiences That Move Businesses Forward",
+        alt: "BRAYON Technologies - IT Services & Software Development",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BRAYON Technologies | IT Services Company in Mumbai",
+    title: "BRAYON Technologies | IT Services & Software, Mumbai",
     description:
       "Practical websites, e-commerce stores, CRM/ERP software, and mobile apps built for growing businesses.",
     images: ["/brayon-og-image.jpg"],
