@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL, COMPANY_INFO, getActiveSocialProfiles } from "@/utils/siteConfig";
+import { NewYearOfferPopup } from "@/components/common/NewYearOfferPopup";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -294,6 +295,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </>
         ) : null}
         {children}
+        <NewYearOfferPopup />
         <Analytics />
         <SpeedInsights />
         {GA_MEASUREMENT_ID ? (
